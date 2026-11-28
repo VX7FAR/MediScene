@@ -34,8 +34,11 @@ public class Interact : MonoBehaviour
     bool rollerskates;
 
     public Transform outside_loc;       //Vector3(2.17770386,-5.46380997,3.66063786)
-    bool onmap; 
+    bool onmap;
     public Transform inside_loc;
+
+    [SerializeField] Material outline_mat;
+    mounter_n_obj previous_looking_at;
 
     void Start()
     {
@@ -73,17 +76,22 @@ public class Interact : MonoBehaviour
             {
                 // if (typeof(Itemdata) == hit.collider.GetComponent<mounter>().itemdata.GetType())
                 // {
-                    looking_At.obj = hit.collider.gameObject;
-                    looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
-                    if (interact && !isholding && looking_At.data.can_pick)
-                    {
-                        inhand = looking_At;
-                        isholding = true;
-                    }
-                    if (interact && !looking_At.data.can_pick)
-                    {
-                        UseItem(looking_At);
-                    }
+                looking_At.obj = hit.collider.gameObject;
+                looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
+                if (previous_looking_at.obj != looking_At.obj)
+                {
+                    // Outline shader here
+                }
+
+                if (interact && !isholding && looking_At.data.can_pick)
+                {
+                    inhand = looking_At;
+                    isholding = true;
+                }
+                if (interact && !looking_At.data.can_pick)
+                {
+                    UseItem(looking_At);
+                }
                 // }
             }
         }
@@ -136,7 +144,7 @@ public class Interact : MonoBehaviour
                     gameObject.GetComponent<Interact>().enabled = false;
                     Debug.Log("Pizza Zob Start");
                 }
-                else if(to_use.data.obj_name == "Gasjob")   //Starts gas station job
+                else if (to_use.data.obj_name == "Gasjob")   //Starts gas station job
                 {
                     Debug.Log("Gas job start");
                     gameObject.GetComponent<GasStationJob>().enabled = true;
@@ -167,7 +175,7 @@ public class Interact : MonoBehaviour
                     gameObject.GetComponent<FPS>().enabled = true;
                     return;
                 }
-                else if(!onmap)
+                else if (!onmap)
                 {
                     gameObject.GetComponent<FPS>().enabled = false;
                     gameObject.transform.position = outside_loc.position;

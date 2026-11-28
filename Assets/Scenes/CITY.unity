@@ -31297,6 +31297,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1996010702}
     - target: {fileID: 3898610558874623898, guid: 34ed8979eeef6bf4bba08745f3305331, type: 3}
+      propertyPath: outline_mat
+      value: 
+      objectReference: {fileID: 2100000, guid: 87e9bef9b3a80e3468e71179fc960a89, type: 2}
+    - target: {fileID: 3898610558874623898, guid: 34ed8979eeef6bf4bba08745f3305331, type: 3}
       propertyPath: outside_loc
       value: 
       objectReference: {fileID: 1810884868}
