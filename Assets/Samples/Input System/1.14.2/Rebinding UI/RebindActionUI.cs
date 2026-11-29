@@ -472,6 +472,7 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
         {
             var currentbindings = actionReference.action.actionMap.SaveBindingOverridesAsJson();
             PlayerPrefs.SetString(m_Action.action.name + bindingId, currentbindings);
+            Debug.Log(m_Action.action.name + bindingId);
         }
         void loadControls()
         {
@@ -479,6 +480,7 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
             if (!string.IsNullOrEmpty(savedbinding))
             {
                 actionReference.action.actionMap.LoadBindingOverridesFromJson(savedbinding);
+                Debug.Log(m_Action.action.name + "->" + bindingId);
             }
         }
 

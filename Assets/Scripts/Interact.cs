@@ -78,6 +78,7 @@ public class Interact : MonoBehaviour
                 // {
                 looking_At.obj = hit.collider.gameObject;
                 looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
+
                 if (previous_looking_at.obj != looking_At.obj)
                 {
                     // Outline shader here
@@ -127,6 +128,7 @@ public class Interact : MonoBehaviour
         {
             UseItem(inhand);
         }
+
     }
 
     void UseItem(mounter_n_obj to_use)

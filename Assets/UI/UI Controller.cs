@@ -16,6 +16,8 @@ public class UIController : MonoBehaviour
 
     [Header("UI")]
     [SerializeField]GameObject HUD;
+        [SerializeField]GameObject cross_hair;
+        [SerializeField]GameObject hand_crosshair;
     [SerializeField]GameObject paused;
     [SerializeField]GameObject settings;
         [SerializeField]GameObject settings_controls;
@@ -29,6 +31,8 @@ public class UIController : MonoBehaviour
     public PlayerInput input_system;
     PlayerInputManager input_manager;
     bool pause_toggle;
+
+    
 
     void Start()
     {
