@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Interact : MonoBehaviour
 {
@@ -79,6 +80,10 @@ public class Interact : MonoBehaviour
         use_input = input_system.use;
         drop_input = input_system.drop;
 
+        interact_labelui.GetComponent<Text>().text = getkey_fromaction(interact_action) + " - INTERACT/PICK";
+        use_labelui.GetComponent<Text>().text = getkey_fromaction(use_action) + " - USE";
+        drop_labelui.GetComponent<Text>().text = getkey_fromaction(drop_Action) + " - DROP";
+
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
         if (Physics.Raycast(ray, out hit, 100f))
@@ -95,6 +100,10 @@ public class Interact : MonoBehaviour
                     interact_labelui.SetActive(true);
                 }
                 else if(looking_At.data.can_pick && !isholding)
+                {
+                    interact_labelui.SetActive(true);
+                }
+                else if (!looking_At.data.can_pick)
                 {
                     interact_labelui.SetActive(true);
                 }

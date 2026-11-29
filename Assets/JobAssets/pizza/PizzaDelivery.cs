@@ -5,11 +5,12 @@ using JetBrains.Rider.Unity.Editor;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 public class PizzaDelivery : MonoBehaviour
 {
-    [SerializeField]GameObject job_manager;
+    [SerializeField] GameObject job_manager;
     public struct mounter_n_obj
     {
         public GameObject obj;
@@ -17,7 +18,7 @@ public class PizzaDelivery : MonoBehaviour
     }
 
     public mounter_n_obj inhand;
-    public  mounter_n_obj looking_At;
+    public mounter_n_obj looking_At;
     public GameObject cam;
     RaycastHit hit;
     float range = 100.0f;
@@ -38,9 +39,16 @@ public class PizzaDelivery : MonoBehaviour
     int delivery_index;
     int total_delivered = 0;
 
+    [SerializeField] InputActionReference interact_action;
+    [SerializeField] GameObject interact_labelui;
+    [SerializeField] InputActionReference use_action;
+    [SerializeField] GameObject use_labelui;
+    [SerializeField] InputActionReference drop_Action;
+    [SerializeField] GameObject drop_labelui;
+
     void OnTriggerEnter(Collider colliding_to)
     {
-        if(colliding_to.tag == "DeliverAt" && use_input)
+        if (colliding_to.tag == "DeliverAt" && use_input)
         {
             DeliverAccomplished(colliding_to.gameObject);
         }
@@ -56,6 +64,10 @@ public class PizzaDelivery : MonoBehaviour
             inhand.data = gameObject.GetComponent<Interact>().inhand.data;
             isholding = gameObject.GetComponent<Interact>().isholding;
         }
+
+        interact_labelui.SetActive(false);
+        use_labelui.SetActive(false);
+        drop_labelui.SetActive(false);
     }
 
     void Update()
@@ -64,55 +76,94 @@ public class PizzaDelivery : MonoBehaviour
         use_input = player_input.use;
         drop_input = player_input.drop;
 
+        interact_labelui.GetComponent<Text>().text = getkey_fromaction(interact_action) + " - INTERACT/PICK";
+        use_labelui.GetComponent<Text>().text = getkey_fromaction(use_action) + " - USE";
+        drop_labelui.GetComponent<Text>().text = getkey_fromaction(drop_Action) + " - DROP";
+
         //BASIC INTERACTION
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        if(Physics.Raycast(ray, out hit, 100f))
+        if (Physics.Raycast(ray, out hit, 100f))
         {
-            if(hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
+            if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {
-                if(hit.collider.GetComponent<mounter>().itemdata is PizzaItemData)
+                if (hit.collider.GetComponent<mounter>().itemdata is PizzaItemData)
                 {
                     looking_At.obj = hit.collider.gameObject;
                     looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
+
+
+                    if (!looking_At.data.can_pick && isholding)
+                    {
+                        interact_labelui.SetActive(true);
+                    }
+                    else if (looking_At.data.can_pick && !isholding)
+                    {
+                        interact_labelui.SetActive(true);
+                    }
+                    else if (!looking_At.data.can_pick)
+                    {
+                        interact_labelui.SetActive(true);
+                    }
+
                     if (interact && !isholding && looking_At.data.can_pick)
                     {
                         //Pick in hand
                         inhand = looking_At;
                         isholding = true;
-                        if(inhand.obj.GetComponent<Rigidbody>() != null)
+                        if (inhand.obj.GetComponent<Rigidbody>() != null)
                         {
                             inhand.obj.GetComponent<Rigidbody>().isKinematic = true;
                         }
                         foreach (Collider col in inhand.obj.GetComponents<Collider>())
                         {
                             col.enabled = false;
-                        }   
+                        }
                     }
-                    if(interact && !looking_At.data.can_pick)
+                    if (interact && !looking_At.data.can_pick)
                     {
                         //Dont pick but interact
                         use(looking_At);
                     }
                 }
+
+            }
+            else
+            {
+                interact_labelui.SetActive(false);
             }
         }
         else
         {
             looking_At.data = null;
             looking_At.obj = null;
+            interact_labelui.SetActive(false);
+
         }
 
         if (isholding)
         {
             inhand.obj.transform.position = moveto.transform.position;
             inhand.obj.transform.rotation = moveto.transform.rotation;
+            if (inhand.obj.GetComponent<Rigidbody>() != null)
+            {
+                inhand.obj.GetComponent<Rigidbody>().isKinematic = true;
+            }
+            if (inhand.data.can_use_afterpick)
+            {
+                use_labelui.SetActive(true);
+            }
+        }
+        else
+        {
+            use_labelui.SetActive(false);
+            drop_labelui.SetActive(false);
         }
 
-        if(drop_input && isholding && inhand.obj != null)
-        {   
+        if (drop_input && isholding && inhand.obj != null)
+        {
             //Drop
-            if(inhand.obj.GetComponent<Rigidbody>() != null)
+            if (inhand.obj.GetComponent<Rigidbody>() != null)
             {
                 inhand.obj.GetComponent<Rigidbody>().isKinematic = false;
             }
@@ -123,27 +174,33 @@ public class PizzaDelivery : MonoBehaviour
             inhand.obj = null;
             inhand.data = null;
             isholding = false;
+
+            drop_labelui.SetActive(false);
+        }
+        else if (isholding)
+        {
+            drop_labelui.SetActive(true);
         }
 
-        if(use_input && isholding)
+        if (use_input && isholding)
         {
             //When using the object in hand
             use(inhand);
         }
 
         //DELIVERY SYSTEM
-        if(boxes > 0 && new_delivery)
+        if (boxes > 0 && new_delivery)
         {
             delivery_index = Random.Range(0, deliver_at.Length);
             deliver_at[delivery_index].SetActive(true);
             new_delivery = false;
         }
-        
-        if(boxes < 1)
+
+        if (boxes < 1)
         {
-            foreach(GameObject obj in deliver_at)
+            foreach (GameObject obj in deliver_at)
             {
-                if(obj != null)
+                if (obj != null)
                 {
                     obj.SetActive(false);
                 }
@@ -155,7 +212,7 @@ public class PizzaDelivery : MonoBehaviour
 
     void use(mounter_n_obj touse)
     {
-        if(touse.data is PizzaItemData pizzadata)
+        if (touse.data is PizzaItemData pizzadata)
         {
             switch (pizzadata.Pizza_Item_Category)
             {
@@ -168,14 +225,14 @@ public class PizzaDelivery : MonoBehaviour
                     return;
 
                 case PizzaItemData.pizza_category.scooter:
-                    if(boxes == job_manager.GetComponent<jobmanager>().totalboxes)
+                    if (boxes == job_manager.GetComponent<jobmanager>().totalboxes)
                     {
                         Debug.Log("Go Deliver");
                         isdelivering = boxes > 0 ? true : false;
                         new_delivery = boxes > 0 ? true : false;
                     }
                     break;
-                
+
                 case PizzaItemData.pizza_category.deliverat:
                     if (isdelivering && boxes != 0)
                     {
@@ -185,9 +242,9 @@ public class PizzaDelivery : MonoBehaviour
                         total_delivered++;
                     }
                     break;
-                
-                case PizzaItemData.pizza_category.SpawnBox:     
-                    if(boxes == 0 && total_delivered == job_manager.GetComponent<jobmanager>().totalboxes)
+
+                case PizzaItemData.pizza_category.SpawnBox:
+                    if (boxes == 0 && total_delivered == job_manager.GetComponent<jobmanager>().totalboxes)
                     {
                         job_manager.GetComponent<jobmanager>().spawn_pizza_box = true;
                     }
@@ -219,24 +276,29 @@ public class PizzaDelivery : MonoBehaviour
     {
         isdelivering = false;
         boxes = 0;
-        foreach(GameObject obj in deliver_at)
+        foreach (GameObject obj in deliver_at)
         {
             obj.SetActive(false);
         }
-        if(inhand.obj != null &&  inhand.data.obj_type == Itemdata.categories.PizzaDelivery)
+        if (inhand.obj != null && inhand.data.obj_type == Itemdata.categories.PizzaDelivery)
         {
             Destroy(inhand.obj);
             inhand.obj = null;
             inhand.data = null;
         }
 
-        foreach(GameObject obj in job_manager.GetComponent<jobmanager>().spawned_boxes)
+        foreach (GameObject obj in job_manager.GetComponent<jobmanager>().spawned_boxes)
         {
-            if(obj != null)
+            if (obj != null)
             {
                 Destroy(obj);
             }
         }
         job_manager.GetComponent<jobmanager>().spawned_boxes.Clear();
+    }
+
+    string getkey_fromaction(InputActionReference act)
+    {
+        return act.action.GetBindingDisplayString(InputBinding.DisplayStringOptions.DontIncludeInteractions);
     }
 }

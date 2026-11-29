@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GasStationJob : MonoBehaviour
 {
@@ -37,6 +39,13 @@ public class GasStationJob : MonoBehaviour
 
     public gas_station_manager station_manager;
 
+    [SerializeField] InputActionReference interact_action;
+    [SerializeField] GameObject interact_labelui;
+    [SerializeField] InputActionReference use_action;
+    [SerializeField] GameObject use_labelui;
+    [SerializeField] InputActionReference drop_Action;
+    [SerializeField] GameObject drop_labelui;
+
     void OnTriggerEnter(Collider colliding_to)
     {
 
@@ -52,6 +61,10 @@ public class GasStationJob : MonoBehaviour
             inhand.data = gameObject.GetComponent<Interact>().inhand.data;
             isholding = gameObject.GetComponent<Interact>().isholding;
         }
+
+        interact_labelui.SetActive(false);
+        use_labelui.SetActive(false);
+        drop_labelui.SetActive(false);
     }
 
     void Update()
@@ -61,6 +74,10 @@ public class GasStationJob : MonoBehaviour
         use_input = player_input.use;
         use_held = player_input.use_isPressed;
         drop_input = player_input.drop;
+
+        interact_labelui.GetComponent<Text>().text = getkey_fromaction(interact_action) + " - INTERACT/PICK";
+        use_labelui.GetComponent<Text>().text = getkey_fromaction(use_action) + " - USE";
+        drop_labelui.GetComponent<Text>().text = getkey_fromaction(drop_Action) + " - DROP";
 
         //BASIC INTERACTION
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
@@ -74,6 +91,21 @@ public class GasStationJob : MonoBehaviour
                 {
                     looking_At.obj = hit.collider.gameObject;
                     looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
+
+
+                    if (!looking_At.data.can_pick && isholding)
+                    {
+                        interact_labelui.SetActive(true);
+                    }
+                    else if (looking_At.data.can_pick && !isholding)
+                    {
+                        interact_labelui.SetActive(true);
+                    }
+                    else if (!looking_At.data.can_pick)
+                    {
+                        interact_labelui.SetActive(true);
+                    }
+
                     if (interact && !isholding && looking_At.data.can_pick)
                     {
                         //Pick in hand
@@ -95,29 +127,49 @@ public class GasStationJob : MonoBehaviour
                         //Dont pick but interact
                         use(looking_At);
                     }
-                    else if(isholding && use_input)
+                    else if (isholding && use_input)
                     {
                         use(inhand);
                     }
                 }
+            }
+            else
+            {
+                interact_labelui.SetActive(false);
             }
         }
         else
         {
             looking_At.data = null;
             looking_At.obj = null;
+            interact_labelui.SetActive(false);
+
         }
 
         if (isholding)
         {
             inhand.obj.transform.position = holdat.transform.position;
             inhand.obj.transform.rotation = holdat.transform.rotation;
+            if (inhand.obj.GetComponent<Rigidbody>() != null)
+            {
+                inhand.obj.GetComponent<Rigidbody>().isKinematic = true;
+            }
+            if (inhand.data.can_use_afterpick)
+            {
+                use_labelui.SetActive(true);
+            }
+        }
+        else
+        {
+            use_labelui.SetActive(false);
+            drop_labelui.SetActive(false);
         }
 
         if (drop_input && isholding && inhand.obj != null)
         {
             //Drop
             dropitem();
+            drop_labelui.SetActive(false);
         }
 
         // if (use_input && isholding)
@@ -150,7 +202,7 @@ public class GasStationJob : MonoBehaviour
             {
                 case gas_itemdata.gasitem_category.cashier:
                     // if (product_checked && looking_At.obj.tag == "cashmachine")
-                    if(inhand.data is gas_itemdata data && data.gasitem == gas_itemdata.gasitem_category.product)
+                    if (inhand.data is gas_itemdata data && data.gasitem == gas_itemdata.gasitem_category.product)
                     {
                         Counter cash_machine = customer_counter.GetComponent<Counter>();
                         cash_machine.counted++;
@@ -233,5 +285,10 @@ public class GasStationJob : MonoBehaviour
     void OnDisable()
     {
         station_manager.enabled = false;
+    }
+
+    string getkey_fromaction(InputActionReference act)
+    {
+        return act.action.GetBindingDisplayString(InputBinding.DisplayStringOptions.DontIncludeInteractions);
     }
 }
