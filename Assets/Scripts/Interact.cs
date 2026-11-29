@@ -40,9 +40,20 @@ public class Interact : MonoBehaviour
     [SerializeField] Material outline_mat;
     mounter_n_obj previous_looking_at;
 
+
+    [SerializeField]InputActionReference interact_action;
+        [SerializeField]GameObject interact_labelui;
+    [SerializeField]InputActionReference use_action;
+        [SerializeField]GameObject use_labelui;
+    [SerializeField]InputActionReference drop_Action;
+        [SerializeField]GameObject drop_labelui;
+
     void Start()
     {
         input_system = gameObject.GetComponent<PlayerInputManager>();
+        interact_labelui.SetActive(false);
+        use_labelui.SetActive(false);
+        drop_labelui.SetActive(false);
         // DontDestroyOnLoad(gameObject);
     }
 
@@ -79,9 +90,13 @@ public class Interact : MonoBehaviour
                 looking_At.obj = hit.collider.gameObject;
                 looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
 
-                if (previous_looking_at.obj != looking_At.obj)
+                if(!looking_At.data.can_pick && isholding)
                 {
-                    // Outline shader here
+                    interact_labelui.SetActive(true);
+                }
+                else if(looking_At.data.can_pick && !isholding)
+                {
+                    interact_labelui.SetActive(true);
                 }
 
                 if (interact && !isholding && looking_At.data.can_pick)
@@ -95,11 +110,16 @@ public class Interact : MonoBehaviour
                 }
                 // }
             }
+            else
+            {
+                interact_labelui.SetActive(false);
+            }
         }
         else
         {
             looking_At.data = null;
             looking_At.obj = null;
+            interact_labelui.SetActive(false);
         }
 
         if (isholding)
@@ -110,6 +130,14 @@ public class Interact : MonoBehaviour
             {
                 inhand.obj.GetComponent<Rigidbody>().isKinematic = true;
             }
+            if (inhand.data.can_use_afterpick)
+            {
+                use_labelui.SetActive(true);
+            }
+        }
+        else
+        {
+            use_labelui.SetActive(false);
         }
 
         if (drop_input && isholding && inhand.obj != null)
@@ -122,13 +150,23 @@ public class Interact : MonoBehaviour
             inhand.obj = null;
             inhand.data = null;
             isholding = false;
+
+            drop_labelui.SetActive(false);
+        }
+        else if(isholding)
+        {
+            drop_labelui.SetActive(true);
         }
 
         if (use_input && isholding)
         {
             UseItem(inhand);
         }
+    }
 
+    string getkey_fromaction(InputActionReference act)
+    {
+        return act.action.GetBindingDisplayString(InputBinding.DisplayStringOptions.DontIncludeInteractions);
     }
 
     void UseItem(mounter_n_obj to_use)

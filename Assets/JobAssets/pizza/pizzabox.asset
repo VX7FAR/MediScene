@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obj_name: pizzabox
   can_pick: 1
+  can_use_afterpick: 1
   obj_type: 4
   Pizza_Item_Category: 0

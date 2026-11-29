@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obj_name: Capsule
   can_pick: 1
+  can_use_afterpick: 1
   obj_type: 1

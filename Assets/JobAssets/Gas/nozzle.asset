@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obj_name: Nozzle
   can_pick: 1
+  can_use_afterpick: 1
   obj_type: 5
   gasitem: 3

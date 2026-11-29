@@ -471,16 +471,16 @@ namespace UnityEngine.InputSystem.Samples.RebindUI
         void saveControls()
         {
             var currentbindings = actionReference.action.actionMap.SaveBindingOverridesAsJson();
-            PlayerPrefs.SetString(m_Action.action.name + bindingId, currentbindings);
-            Debug.Log(m_Action.action.name + bindingId);
+            PlayerPrefs.SetString(m_Action.action.name, currentbindings);
+            Debug.Log(m_Action.action.name);
         }
         void loadControls()
         {
-            var savedbinding = PlayerPrefs.GetString(m_Action.action.name + bindingId);
+            var savedbinding = PlayerPrefs.GetString(m_Action.action.name);
             if (!string.IsNullOrEmpty(savedbinding))
             {
                 actionReference.action.actionMap.LoadBindingOverridesFromJson(savedbinding);
-                Debug.Log(m_Action.action.name + "->" + bindingId);
+                Debug.Log(m_Action.action.name);
             }
         }
 

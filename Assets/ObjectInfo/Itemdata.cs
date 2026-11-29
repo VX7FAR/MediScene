@@ -11,5 +11,6 @@ public class Itemdata : ScriptableObject
     }
     public string obj_name;
     public bool can_pick;
+    public bool can_use_afterpick;
     public categories obj_type;
 }
