@@ -178,6 +178,8 @@ public class GasStationJob : MonoBehaviour
         //     use(inhand);
         // }
 
+        //Fueling guide:    hand must hold nozzle, should be looking at fueltank, distance should be less than 3f
+
         if (tofuel != null && use_held && Vector3.Distance(tofuel.GetComponent<gasvehicle_ai>().fuel_tank_position.position, transform.position) < 4.0f)
         {
             Debug.Log(Vector3.Distance(tofuel.GetComponent<gasvehicle_ai>().fuel_tank_position.position, transform.position));
@@ -214,7 +216,7 @@ public class GasStationJob : MonoBehaviour
                     break;
 
                 case gas_itemdata.gasitem_category.nozzle:
-                    physics_disable(touse.obj);
+                    // physics_disable(touse.obj);
                     break;
 
                 case gas_itemdata.gasitem_category.fuel_tank:

@@ -17,6 +17,7 @@ TagManager:
   - shelfnavigator
   - gas_fuelwait
   - dns_car
+  - fueltank
   layers:
   - Default
   - TransparentFX
