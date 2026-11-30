@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.InputSystem;
@@ -87,10 +89,10 @@ public class GasStationJob : MonoBehaviour
             if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {
                 //For normal item
+                looking_At.obj = hit.collider.gameObject;
+                looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
                 if (hit.collider.GetComponent<mounter>().itemdata.obj_type == Itemdata.categories.GasStation)
                 {
-                    looking_At.obj = hit.collider.gameObject;
-                    looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
 
 
                     if (!looking_At.data.can_pick && isholding)
@@ -180,18 +182,20 @@ public class GasStationJob : MonoBehaviour
 
         //Fueling guide:    hand must hold nozzle, should be looking at fueltank, distance should be less than 3f
 
-        if (tofuel != null && use_held && Vector3.Distance(tofuel.GetComponent<gasvehicle_ai>().fuel_tank_position.position, transform.position) < 4.0f)
+        if (inhand.data is gas_itemdata gasdata && looking_At.obj != null && looking_At.obj.tag == "fueltank")
         {
-            Debug.Log(Vector3.Distance(tofuel.GetComponent<gasvehicle_ai>().fuel_tank_position.position, transform.position));
-            tofuel.GetComponent<gasvehicle_ai>().is_fueling = true;
-        }
-        else if (tofuel != null)
-        {
-            gasvehicle_ai gas_vehicle_script = tofuel.GetComponent<gasvehicle_ai>();
-            gas_vehicle_script.is_fueling = false;
-            if (gas_vehicle_script.fuel >= gas_vehicle_script.fuel_needed)
+            GameObject car = looking_At.obj.transform.parent.gameObject;
+            if (use_held && Vector3.Distance(car.GetComponent<gasvehicle_ai>().fuel_tank_position.position, gameObject.transform.position) < 2f)
             {
-                tofuel = null;
+                if (car.GetComponent<gasvehicle_ai>().waitforfuel)
+                {
+                    Debug.Log(car.name);
+                    car.GetComponent<gasvehicle_ai>().is_fueling = true;
+                }
+            }
+            else
+            {
+                car.GetComponent<gasvehicle_ai>().is_fueling = false;
             }
         }
     }
@@ -215,18 +219,14 @@ public class GasStationJob : MonoBehaviour
                     }
                     break;
 
-                case gas_itemdata.gasitem_category.nozzle:
-                    // physics_disable(touse.obj);
-                    break;
-
-                case gas_itemdata.gasitem_category.fuel_tank:
-                    if (inhand.data is gas_itemdata gasdata)
-                    {
-                        // Debug.Log(inhand.obj.name);
-                        tofuel = touse.obj;
-                        // Debug.Log("Fueling started");
-                    }
-                    break;
+                // case gas_itemdata.gasitem_category.fuel_tank:
+                //     if (inhand.data is gas_itemdata gasdata)
+                //     {
+                //         // Debug.Log(inhand.obj.name);
+                //         tofuel = touse.obj;
+                //         // Debug.Log("Fueling started");
+                //     }
+                //     break;
 
                 default:
                     Debug.Log("Default item");

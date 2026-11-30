@@ -3533,11 +3533,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1362527659741703954, guid: 889884773b475d94aade6689972e7a95, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.740027
+      value: 4.25
       objectReference: {fileID: 0}
     - target: {fileID: 1362527659741703954, guid: 889884773b475d94aade6689972e7a95, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.2199986
+      value: -3.01
       objectReference: {fileID: 0}
     - target: {fileID: 3902222403825339467, guid: 889884773b475d94aade6689972e7a95, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3593,11 +3593,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7728874409585129783, guid: 889884773b475d94aade6689972e7a95, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.49
+      value: 23.99
       objectReference: {fileID: 0}
     - target: {fileID: 7728874409585129783, guid: 889884773b475d94aade6689972e7a95, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.36
+      value: -1.77
       objectReference: {fileID: 0}
     - target: {fileID: 7841491127630783029, guid: 889884773b475d94aade6689972e7a95, type: 3}
       propertyPath: m_Name
@@ -59299,8 +59299,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -59317,8 +59317,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 9.88
-  m_fontSizeBase: 9.88
+  m_fontSize: 11.08
+  m_fontSizeBase: 11.08
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -87132,7 +87132,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1917551152
 RectTransform:
   m_ObjectHideFlags: 0
@@ -116088,6 +116088,10 @@ PrefabInstance:
       propertyPath: npc_prefab
       value: 
       objectReference: {fileID: 256208242155596684}
+    - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
+      propertyPath: car_prefab.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
       propertyPath: spawn_At.Array.data[0]
       value: 
