@@ -174,21 +174,27 @@ public class GasStationJob : MonoBehaviour
             drop_labelui.SetActive(false);
         }
 
-        // if (use_input && isholding)
-        // {
-        //     //When using the object in hand
-        //     use(inhand);
-        // }
+        if(inhand.data is gas_itemdata gasdat && gasdat.gasitem == gas_itemdata.gasitem_category.nozzle)
+        {
+            interact_labelui.SetActive(false);
+            use_labelui.SetActive(false);
+        }
 
-        //Fueling guide:    hand must hold nozzle, should be looking at fueltank, distance should be less than 3f
+        if(looking_At.obj != null && looking_At.obj.tag == "fueltank")
+        {
+            interact_labelui.SetActive(false);
+        }
 
-        if (inhand.data is gas_itemdata gasdata && looking_At.obj != null && looking_At.obj.tag == "fueltank")
+        if (inhand.data is gas_itemdata gasdata && gasdata.gasitem == gas_itemdata.gasitem_category.nozzle && looking_At.obj != null && looking_At.obj.tag == "fueltank")
         {
             GameObject car = looking_At.obj.transform.parent.gameObject;
-            if (use_held && Vector3.Distance(car.GetComponent<gasvehicle_ai>().fuel_tank_position.position, gameObject.transform.position) < 2f)
+
+            if (car.GetComponent<gasvehicle_ai>().waitforfuel && Vector3.Distance(car.GetComponent<gasvehicle_ai>().fuel_tank_position.position, gameObject.transform.position) < 2f)
             {
-                if (car.GetComponent<gasvehicle_ai>().waitforfuel)
+                use_labelui.SetActive(!use_held);
+                if (use_held)
                 {
+                    use_labelui.SetActive(false);
                     Debug.Log(car.name);
                     car.GetComponent<gasvehicle_ai>().is_fueling = true;
                 }

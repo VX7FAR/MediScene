@@ -119,6 +119,7 @@ public class gasvehicle_ai : MonoBehaviour
         if (is_fueling && fuel < fuel_needed && waitforfuel) 
         {
             fuel += fueling_speed * Time.deltaTime;
+            is_fueling = false;
         }
     }
 

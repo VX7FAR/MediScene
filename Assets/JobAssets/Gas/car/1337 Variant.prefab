@@ -186,9 +186,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 9024906470270678954, guid: 912d67547ab3f27418adfbd9319982ed, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2870030925368252016}
-    - targetCorrespondingSourceObject: {fileID: 9024906470270678954, guid: 912d67547ab3f27418adfbd9319982ed, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2234399028862470953}
   m_SourcePrefab: {fileID: 100100000, guid: 912d67547ab3f27418adfbd9319982ed, type: 3}
 --- !u!4 &1281052730993460372 stripped
 Transform:
@@ -221,16 +218,3 @@ MonoBehaviour:
   fuel_needed: 2
   fueling_speed: 3
   kys: 0
---- !u!114 &2234399028862470953
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1913156861408353838}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8389f268ec2cbf428cb0817e457df8e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemdata: {fileID: 11400000, guid: 70e0efe7757a20d43b31fcf15e5c928c, type: 2}
