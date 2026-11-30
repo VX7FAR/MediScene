@@ -30,8 +30,15 @@ public class gas_station_manager : MonoBehaviour
     GameObject[] car_spawned = new GameObject[2];
     bool allcarspawned;
 
+    [SerializeField] List<GameObject> job_colliders;
+
     void OnEnable()
     {
+        foreach (GameObject obj in job_colliders)
+        {
+            obj.SetActive(false);
+        }
+
         StartCoroutine(init_npc());
 
         // car_spawned[0] = Instantiate(car_prefab[0], car_spawnat[0].transform.position, Quaternion.identity);
@@ -64,9 +71,9 @@ public class gas_station_manager : MonoBehaviour
 
         if (allcarspawned)
         {
-            for(int i = 0; i < 2; i++)
+            for (int i = 0; i < 2; i++)
             {
-                if(car_spawned[i].GetComponent<gasvehicle_ai>().kys)
+                if (car_spawned[i].GetComponent<gasvehicle_ai>().kys)
                 {
                     Destroy(car_spawned[i]);
                     GameObject carselect = car_prefab[Random.Range(0, car_prefab.Length)];
@@ -108,15 +115,20 @@ public class gas_station_manager : MonoBehaviour
     void OnDisable()
     {
         Destroy(car_spawned[0]);
-            car_spawned[0] = null;
+        car_spawned[0] = null;
         Destroy(car_spawned[1]);
-            car_spawned[1] = null;
-            Destroy(npc_spawned[0]);
-            npc_spawned[0] = null;
-            Destroy(npc_spawned[1]);    
-            npc_spawned[1] = null;
+        car_spawned[1] = null;
+        Destroy(npc_spawned[0]);
+        npc_spawned[0] = null;
+        Destroy(npc_spawned[1]);
+        npc_spawned[1] = null;
 
-            allcarspawned = false;
-            allnpcspawned = false;
+        allcarspawned = false;
+        allnpcspawned = false;
+
+        foreach (GameObject obj in job_colliders)
+        {
+            obj.SetActive(true);
+        }
     }
 }

@@ -46,11 +46,21 @@ public class PizzaDelivery : MonoBehaviour
     [SerializeField] InputActionReference drop_Action;
     [SerializeField] GameObject drop_labelui;
 
+    [SerializeField]jobmanager pizzajobmanager;
+
     void OnTriggerEnter(Collider colliding_to)
     {
         if (colliding_to.tag == "DeliverAt" && use_input)
         {
             DeliverAccomplished(colliding_to.gameObject);
+        }
+    }
+
+    void OnEnable()
+    {
+        foreach(GameObject obj in pizzajobmanager.job_colliders)
+        {
+            obj.SetActive(false);
         }
     }
 
@@ -295,6 +305,11 @@ public class PizzaDelivery : MonoBehaviour
             }
         }
         job_manager.GetComponent<jobmanager>().spawned_boxes.Clear();
+
+        foreach(GameObject obj in pizzajobmanager.job_colliders)
+        {
+            obj.SetActive(true);
+        }
     }
 
     string getkey_fromaction(InputActionReference act)

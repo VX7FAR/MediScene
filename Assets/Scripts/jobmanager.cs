@@ -14,11 +14,15 @@ public class jobmanager : MonoBehaviour
     public bool spawn_pizza_box = false;
     public List<GameObject> spawned_boxes;
     public int totalboxes;
+    public List<GameObject> job_colliders;
 
-    [Header("Gas Station job")]
-    [SerializeField]GameObject prefab_gas_ai;
-
-    [SerializeField]Transform[] spawn_at;
+    void OnEnable()
+    {
+        foreach(GameObject obj in job_colliders)
+        {
+            obj.SetActive(false);
+        }
+    }
 
     void Update()
     {
@@ -31,6 +35,14 @@ public class jobmanager : MonoBehaviour
             }
             totalboxes = spawned_boxes.Count;
             spawn_pizza_box = false;
+        }
+    }
+
+    void OnDisable()
+    {
+        foreach(GameObject obj in job_colliders)
+        {
+            obj.SetActive(true);
         }
     }
 }
