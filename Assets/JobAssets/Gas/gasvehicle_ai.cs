@@ -21,7 +21,7 @@ public class gasvehicle_ai : MonoBehaviour
     Ray frontray;
     RaycastHit hit;
 
-    public bool waitforfuel;
+    public bool waitforfuel;    public float wait_for; public float waiting_for;
     public bool is_fueling;
     public Transform fuel_tank_position;
     public float fuel;
@@ -29,6 +29,7 @@ public class gasvehicle_ai : MonoBehaviour
     public float fueling_speed;
 
     public bool kys;
+    bool failed_fueling_attempt;
 
     void OnTriggerEnter(Collider other)
     {
@@ -59,6 +60,7 @@ public class gasvehicle_ai : MonoBehaviour
     {
         fuel_needed = Random.Range(3, 8);
         fuel = Random.Range(1, fuel_needed);
+        wait_for = UnityEngine.Random.Range(15, 20) + (fuel_needed - fuel);
     }
 
     void Start()
@@ -70,8 +72,7 @@ public class gasvehicle_ai : MonoBehaviour
     {
         if (waitforfuel && fuel < fuel_needed)
         {
-            // speed = 0;
-            
+            waiting_for += 1 * Time.deltaTime;
         }
         else
         {
@@ -120,6 +121,15 @@ public class gasvehicle_ai : MonoBehaviour
         {
             fuel += fueling_speed * Time.deltaTime;
             is_fueling = false;
+            waiting_for -= 1.5f * Time.deltaTime;
+            waitforfuel = true; 
+        }
+    
+        if(waiting_for >= wait_for)
+        {
+            takedecision = true;
+            fuel = 10000f;
+            failed_fueling_attempt = true;
         }
     }
 
@@ -128,5 +138,17 @@ public class gasvehicle_ai : MonoBehaviour
         yield return new WaitForSeconds(3);
         Debug.Log("Waiting");
         speed = speedhold;
+    }
+
+    void OnDisable()
+    {
+        if (failed_fueling_attempt)
+        {
+            Debug.Log("Failure");
+        }
+        else
+        {
+            Debug.Log("Good kid");
+        }
     }
 }

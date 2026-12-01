@@ -85,8 +85,8 @@ public class gasNPC : MonoBehaviour
         agent = gameObject.GetComponent<NavMeshAgent>();
         action = Action.to_shelf;
         pick_random_and_move(shelf_location);
-        // wait_for = UnityEngine.Random.Range(5f, 8f);
-        wait_for = 1000f;
+        wait_for = UnityEngine.Random.Range(5f, 8f);
+        // wait_for = 1000f;
     }
 
     void Start()
