@@ -145,6 +145,14 @@ public class gasNPC : MonoBehaviour
         {
             action = Action.to_leaving;
         }
+
+        if(action == Action.to_leaving && inventory != null)
+        {
+            foreach(GameObject obj in inventory)
+            {
+                Destroy(obj);
+            }
+        }
     }
 
     public void moveto(Vector3 to)
