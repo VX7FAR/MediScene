@@ -34,8 +34,8 @@ public class gasNPC : MonoBehaviour
 
     [Header("Counter n  Customer")]
     public Transform[] place_At;
-    public GameObject counter;
-    public bool customer_Waiting;
+    public GameObject counter;  public bool atcounter;
+    public bool customer_Waiting;   public float waiting_for; public float wait_for;    bool time_added;
     List<GameObject> placed_item;
     GameObject customer;
     Counter counter_script;
@@ -65,6 +65,9 @@ public class gasNPC : MonoBehaviour
                     // inventory.RemoveAt(i);
                 }
             }
+
+            action = Action.to_counter;
+            atcounter = true;
         }
         if (other.tag == "shopshelf")
         {
@@ -82,6 +85,8 @@ public class gasNPC : MonoBehaviour
         agent = gameObject.GetComponent<NavMeshAgent>();
         action = Action.to_shelf;
         pick_random_and_move(shelf_location);
+        // wait_for = UnityEngine.Random.Range(5f, 8f);
+        wait_for = 1000f;
     }
 
     void Start()
@@ -125,6 +130,20 @@ public class gasNPC : MonoBehaviour
         {
             pick_random_and_move(leave_location);
             isleaving = true;
+        }
+
+        if (action == Action.waiting)
+        {
+            waiting_for += 0.5f * Time.deltaTime;
+        }
+        else if (atcounter)
+        {
+            waiting_for += 1f * Time.deltaTime;
+        }
+
+        if(waiting_for >= wait_for)
+        {
+            action = Action.to_leaving;
         }
     }
 

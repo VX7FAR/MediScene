@@ -39,5 +39,9 @@ public class Counter : MonoBehaviour
             is_customer_wawiting = false;
             customer = null;
         }
+        if (is_customer_wawiting)
+        {
+            
+        }
     }
 }
