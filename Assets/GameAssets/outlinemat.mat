@@ -39,7 +39,7 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _outline_thickness: 1.05
+    - _outline_thickness: 1.06
     m_Colors:
     - _outline_color: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []

@@ -116331,7 +116331,7 @@ PrefabInstance:
       objectReference: {fileID: 256208242155596684}
     - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
       propertyPath: car_prefab.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
       propertyPath: spawn_At.Array.data[0]
@@ -116341,6 +116341,18 @@ PrefabInstance:
       propertyPath: spawn_At.Array.data[1]
       value: 
       objectReference: {fileID: 1614263498}
+    - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
+      propertyPath: car_prefab.Array.data[1]
+      value: 
+      objectReference: {fileID: 3500963577165957716, guid: f211554433d629d41b9e1c298ac36074, type: 3}
+    - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
+      propertyPath: car_prefab.Array.data[2]
+      value: 
+      objectReference: {fileID: 6260620006691693733, guid: b05e8428c67cdbf438f9fc0d047a8abf, type: 3}
+    - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
+      propertyPath: car_prefab.Array.data[3]
+      value: 
+      objectReference: {fileID: 4039020910116948361, guid: ab648a089e770014fb123cf4921840f0, type: 3}
     - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
       propertyPath: job_colliders.Array.size
       value: 2
