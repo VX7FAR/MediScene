@@ -31,13 +31,16 @@ public class PizzaDelivery : MonoBehaviour
     bool drop_input;
     bool use_input;
 
-    public GameObject[] deliver_at;
+    public GameObject[] deliver_at;     bool all_enabled;
     public int boxes = 0;
     public bool isdelivering;
     bool new_delivery = false;
     int previous_delivery;
     int delivery_index;
-    int total_delivered = 0;
+    public int total_delivered = 0;
+
+    public string tofind_location_number;
+    public string tofind_location_name;
 
     [SerializeField] InputActionReference interact_action;
     [SerializeField] GameObject interact_labelui;
@@ -46,7 +49,7 @@ public class PizzaDelivery : MonoBehaviour
     [SerializeField] InputActionReference drop_Action;
     [SerializeField] GameObject drop_labelui;
 
-    [SerializeField]jobmanager pizzajobmanager;
+    [SerializeField] jobmanager pizzajobmanager;
 
     void OnTriggerEnter(Collider colliding_to)
     {
@@ -58,10 +61,12 @@ public class PizzaDelivery : MonoBehaviour
 
     void OnEnable()
     {
-        foreach(GameObject obj in pizzajobmanager.job_colliders)
+        foreach (GameObject obj in pizzajobmanager.job_colliders)
         {
             obj.SetActive(false);
         }
+        all_enabled = false;
+        boxes = 0;
     }
 
     void Start()
@@ -201,9 +206,22 @@ public class PizzaDelivery : MonoBehaviour
         //DELIVERY SYSTEM
         if (boxes > 0 && new_delivery)
         {
-            delivery_index = Random.Range(0, deliver_at.Length);
-            deliver_at[delivery_index].SetActive(true);
+            // delivery_index = Random.Range(0, deliver_at.Length);
+            // deliver_at[delivery_index].SetActive(true);
+            // new_delivery = false;
+        
+            tofind_location_number = deliver_at[UnityEngine.Random.Range(0, deliver_at.Length)].GetComponent<Deliver_at_checkpoint>().number;
+            Debug.Log("Deliver to " + tofind_location_number);
             new_delivery = false;
+
+            if (!all_enabled)
+            {
+                foreach(GameObject obj in deliver_at)
+                {
+                    obj.SetActive(true);
+                }
+                all_enabled = true;
+            }
         }
 
         if (boxes < 1)
@@ -217,6 +235,15 @@ public class PizzaDelivery : MonoBehaviour
             }
             isdelivering = false;
             new_delivery = false;
+
+            if (all_enabled)
+            {
+                foreach(GameObject obj in deliver_at)
+                {
+                    obj.SetActive(false);
+                }
+                all_enabled = false;
+            }
         }
     }
 
@@ -246,14 +273,23 @@ public class PizzaDelivery : MonoBehaviour
                 case PizzaItemData.pizza_category.deliverat:
                     if (isdelivering && boxes != 0)
                     {
-                        boxes--;
-                        touse.obj.SetActive(false);
-                        new_delivery = true;
-                        total_delivered++;
+                        if (touse.obj.GetComponent<Deliver_at_checkpoint>().number == tofind_location_number)
+                        {
+                            boxes--;
+                            touse.obj.SetActive(false);
+                            new_delivery = true;
+                            total_delivered++;
+                            Debug.Log("Correct house");
+                        }
+                        else
+                        {
+                            Debug.Log("Wrong house");
+                        }
                     }
                     break;
 
                 case PizzaItemData.pizza_category.SpawnBox:
+                    pizzajobmanager.enabled = true;
                     if (boxes == 0 && total_delivered == job_manager.GetComponent<jobmanager>().totalboxes)
                     {
                         job_manager.GetComponent<jobmanager>().spawn_pizza_box = true;
@@ -306,7 +342,7 @@ public class PizzaDelivery : MonoBehaviour
         }
         job_manager.GetComponent<jobmanager>().spawned_boxes.Clear();
 
-        foreach(GameObject obj in pizzajobmanager.job_colliders)
+        foreach (GameObject obj in pizzajobmanager.job_colliders)
         {
             obj.SetActive(true);
         }
