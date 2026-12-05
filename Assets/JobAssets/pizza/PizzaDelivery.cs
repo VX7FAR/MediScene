@@ -11,8 +11,6 @@ using UnityEngine.UIElements;
 
 public class PizzaDelivery : MonoBehaviour
 {
-    [SerializeField] GameObject pizza_ui;
-    [SerializeField] Text timer_ui;
     public float timer;
 
     [SerializeField] GameObject job_manager;
@@ -45,6 +43,7 @@ public class PizzaDelivery : MonoBehaviour
     public int total_delivered = 0;
 
     public int wrongdelivered, correctdelivered;
+    public bool start_countdown;
 
     public string tofind_location_number;
     public string tofind_location_name;
@@ -55,6 +54,10 @@ public class PizzaDelivery : MonoBehaviour
     [SerializeField] GameObject use_labelui;
     [SerializeField] InputActionReference drop_Action;
     [SerializeField] GameObject drop_labelui;
+
+    [SerializeField] GameObject pizza_ui;
+    [SerializeField] Text timer_ui;
+    [SerializeField] Text correct_status_ui, incorrect_Status_ui;
 
     [SerializeField] jobmanager pizzajobmanager;
 
@@ -75,7 +78,9 @@ public class PizzaDelivery : MonoBehaviour
         }
         all_enabled = false;
         boxes = 0;
-        // pizza_ui.SetActive(true);
+        pizza_ui.SetActive(true);
+        incorrect_Status_ui.text = "0";
+        correct_status_ui.text = "0";
     }
 
     void Start()
@@ -93,9 +98,9 @@ public class PizzaDelivery : MonoBehaviour
         use_labelui.SetActive(false);
         drop_labelui.SetActive(false);
 
-        foreach(GameObject obj in deliver_at)
+        foreach (GameObject obj in deliver_at)
         {
-            
+
         }
     }
 
@@ -219,9 +224,9 @@ public class PizzaDelivery : MonoBehaviour
 
         if (isdelivering)
         {
-            // timer_ui.enabled = true;
+            timer_ui.enabled = true;
             timer -= Time.deltaTime;
-            // timer_ui.text = ((int)timer).ToString();
+            timer_ui.text = ((int)timer).ToString();
         }
 
         //DELIVERY SYSTEM
@@ -245,6 +250,8 @@ public class PizzaDelivery : MonoBehaviour
                 }
                 all_enabled = true;
             }
+
+            timer = Vector3.Distance(transform.position, deliver_at[temp_deliverat].transform.position) / 7.5f;
         }
 
         if (boxes < 1)
@@ -267,6 +274,7 @@ public class PizzaDelivery : MonoBehaviour
                 }
                 all_enabled = false;
             }
+            timer_ui.enabled = false;
         }
     }
 
@@ -291,9 +299,9 @@ public class PizzaDelivery : MonoBehaviour
                         isdelivering = boxes > 0 ? true : false;
                         new_delivery = boxes > 0 ? true : false;
                     }
-                    else if(isdelivering && !new_delivery && boxes <= 0)
+                    else if (isdelivering && !new_delivery && boxes <= 0)
                     {
-                    
+
                     }
                     break;
 
@@ -306,6 +314,7 @@ public class PizzaDelivery : MonoBehaviour
                             new_delivery = true;
                             total_delivered++;
                             correctdelivered++;
+                            correct_status_ui.text = correctdelivered.ToString();
                             Debug.Log("Correct house");
                         }
                         else
@@ -314,8 +323,10 @@ public class PizzaDelivery : MonoBehaviour
                             new_delivery = true;
                             total_delivered++;
                             wrongdelivered++;
+                            incorrect_Status_ui.text = wrongdelivered.ToString();
                             Debug.Log("Wrong house");
                         }
+                        start_countdown = true;
                     }
                     break;
 
@@ -352,7 +363,9 @@ public class PizzaDelivery : MonoBehaviour
     void OnDisable()
     {
         Debug.Log(correctdelivered + ":" + wrongdelivered);
-        
+        correctdelivered = 0;
+        wrongdelivered = 0;
+
         isdelivering = false;
         boxes = 0;
         foreach (GameObject obj in deliver_at)
@@ -380,7 +393,7 @@ public class PizzaDelivery : MonoBehaviour
             obj.SetActive(true);
         }
 
-        // pizza_ui.SetActive(false);
+        pizza_ui.SetActive(false);
 
     }
 
