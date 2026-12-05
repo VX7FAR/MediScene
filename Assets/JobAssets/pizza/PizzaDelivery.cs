@@ -4,12 +4,17 @@ using System.IO.Compression;
 using JetBrains.Rider.Unity.Editor;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 public class PizzaDelivery : MonoBehaviour
 {
+    [SerializeField] GameObject pizza_ui;
+    [SerializeField] Text timer_ui;
+    public float timer;
+
     [SerializeField] GameObject job_manager;
     public struct mounter_n_obj
     {
@@ -31,13 +36,15 @@ public class PizzaDelivery : MonoBehaviour
     bool drop_input;
     bool use_input;
 
-    public GameObject[] deliver_at;     bool all_enabled;
+    public GameObject[] deliver_at; bool all_enabled;
     public int boxes = 0;
     public bool isdelivering;
     bool new_delivery = false;
     int previous_delivery;
     int delivery_index;
     public int total_delivered = 0;
+
+    public int wrongdelivered, correctdelivered;
 
     public string tofind_location_number;
     public string tofind_location_name;
@@ -59,6 +66,7 @@ public class PizzaDelivery : MonoBehaviour
         }
     }
 
+
     void OnEnable()
     {
         foreach (GameObject obj in pizzajobmanager.job_colliders)
@@ -67,6 +75,7 @@ public class PizzaDelivery : MonoBehaviour
         }
         all_enabled = false;
         boxes = 0;
+        // pizza_ui.SetActive(true);
     }
 
     void Start()
@@ -83,6 +92,11 @@ public class PizzaDelivery : MonoBehaviour
         interact_labelui.SetActive(false);
         use_labelui.SetActive(false);
         drop_labelui.SetActive(false);
+
+        foreach(GameObject obj in deliver_at)
+        {
+            
+        }
     }
 
     void Update()
@@ -203,20 +217,29 @@ public class PizzaDelivery : MonoBehaviour
             use(inhand);
         }
 
+        if (isdelivering)
+        {
+            // timer_ui.enabled = true;
+            timer -= Time.deltaTime;
+            // timer_ui.text = ((int)timer).ToString();
+        }
+
         //DELIVERY SYSTEM
         if (boxes > 0 && new_delivery)
         {
             // delivery_index = Random.Range(0, deliver_at.Length);
             // deliver_at[delivery_index].SetActive(true);
             // new_delivery = false;
-        
-            tofind_location_number = deliver_at[UnityEngine.Random.Range(0, deliver_at.Length)].GetComponent<Deliver_at_checkpoint>().number;
-            Debug.Log("Deliver to " + tofind_location_number);
+            int temp_deliverat = UnityEngine.Random.Range(0, deliver_at.Length);
+            tofind_location_name = deliver_at[temp_deliverat].GetComponent<Deliver_at_checkpoint>().street_or_block_name;
+            tofind_location_number = deliver_at[temp_deliverat].GetComponent<Deliver_at_checkpoint>().number;
+            Debug.Log("Deliver to " + tofind_location_number + ",at " + tofind_location_name);
             new_delivery = false;
+            timer = Vector3.Distance(transform.position, deliver_at[temp_deliverat].transform.position);
 
             if (!all_enabled)
             {
-                foreach(GameObject obj in deliver_at)
+                foreach (GameObject obj in deliver_at)
                 {
                     obj.SetActive(true);
                 }
@@ -233,12 +256,12 @@ public class PizzaDelivery : MonoBehaviour
                     obj.SetActive(false);
                 }
             }
-            isdelivering = false;
+            // isdelivering = false;
             new_delivery = false;
 
             if (all_enabled)
             {
-                foreach(GameObject obj in deliver_at)
+                foreach (GameObject obj in deliver_at)
                 {
                     obj.SetActive(false);
                 }
@@ -262,11 +285,15 @@ public class PizzaDelivery : MonoBehaviour
                     return;
 
                 case PizzaItemData.pizza_category.scooter:
-                    if (boxes == job_manager.GetComponent<jobmanager>().totalboxes)
+                    if (boxes == job_manager.GetComponent<jobmanager>().totalboxes && !(boxes <= 0))
                     {
                         Debug.Log("Go Deliver");
                         isdelivering = boxes > 0 ? true : false;
                         new_delivery = boxes > 0 ? true : false;
+                    }
+                    else if(isdelivering && !new_delivery && boxes <= 0)
+                    {
+                    
                     }
                     break;
 
@@ -276,13 +303,17 @@ public class PizzaDelivery : MonoBehaviour
                         if (touse.obj.GetComponent<Deliver_at_checkpoint>().number == tofind_location_number)
                         {
                             boxes--;
-                            touse.obj.SetActive(false);
                             new_delivery = true;
                             total_delivered++;
+                            correctdelivered++;
                             Debug.Log("Correct house");
                         }
                         else
                         {
+                            boxes--;
+                            new_delivery = true;
+                            total_delivered++;
+                            wrongdelivered++;
                             Debug.Log("Wrong house");
                         }
                     }
@@ -320,6 +351,8 @@ public class PizzaDelivery : MonoBehaviour
 
     void OnDisable()
     {
+        Debug.Log(correctdelivered + ":" + wrongdelivered);
+        
         isdelivering = false;
         boxes = 0;
         foreach (GameObject obj in deliver_at)
@@ -346,6 +379,9 @@ public class PizzaDelivery : MonoBehaviour
         {
             obj.SetActive(true);
         }
+
+        // pizza_ui.SetActive(false);
+
     }
 
     string getkey_fromaction(InputActionReference act)

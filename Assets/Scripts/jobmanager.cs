@@ -42,9 +42,9 @@ public class jobmanager : MonoBehaviour
 
     void OnDisable()
     {
-        foreach(GameObject obj in job_colliders)
+        foreach(GameObject col in job_colliders)
         {
-            obj.SetActive(true);
+            col.SetActive(true);
         }
     }
 }
