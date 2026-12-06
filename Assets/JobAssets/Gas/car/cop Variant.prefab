@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4171229614086114834}
   - component: {fileID: 1755457714033756752}
   - component: {fileID: 1069686351939704814}
+  - component: {fileID: 810202812795861040}
   m_Layer: 0
   m_Name: fueltank
   m_TagString: fueltank
@@ -28,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 6837736478510953726}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.26699215, w: 0.9636987}
-  m_LocalPosition: {x: 1.04, y: 1.032, z: -1.636}
+  m_LocalPosition: {x: 1.054, y: 1.038, z: -1.636}
   m_LocalScale: {x: 0.03, y: 0.17614566, z: 0.1690933}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -106,6 +107,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6837736478510953726}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &810202812795861040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6837736478510953726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8389f268ec2cbf428cb0817e457df8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemdata: {fileID: 11400000, guid: 70e0efe7757a20d43b31fcf15e5c928c, type: 2}
 --- !u!1001 &6400584035323111780
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -161,6 +175,10 @@ PrefabInstance:
     - target: {fileID: 7513863004345508656, guid: e4ba16887d6a64845a234ceb92694b26, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8306439707577352933, guid: e4ba16887d6a64845a234ceb92694b26, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9143244776642888915, guid: e4ba16887d6a64845a234ceb92694b26, type: 3}
       propertyPath: m_Enabled

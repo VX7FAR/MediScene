@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 /*
 */
@@ -40,6 +42,11 @@ public class gasNPC : MonoBehaviour
     GameObject customer;
     Counter counter_script;
 
+    [Header("Timer")]
+    [SerializeField]Transform timer_obj;
+    [SerializeField]TextMeshPro timer_text;
+    [SerializeField]Transform player;
+
     void OnTriggerEnter(Collider other)
     {
         if (other.tag == "counter" && !customer_Waiting)
@@ -66,6 +73,9 @@ public class gasNPC : MonoBehaviour
                 }
             }
 
+            other.GetComponent<Counter>().customer = gameObject;
+            other.GetComponent<Counter>().is_customer_wawiting = true;
+            other.GetComponent<Counter>().customer_need = needs;    
             action = Action.to_counter;
             atcounter = true;
         }
@@ -85,7 +95,8 @@ public class gasNPC : MonoBehaviour
         agent = gameObject.GetComponent<NavMeshAgent>();
         action = Action.to_shelf;
         pick_random_and_move(shelf_location);
-        wait_for = UnityEngine.Random.Range(5f, 8f);
+        wait_for = UnityEngine.Random.Range(10f, 20f);
+        timer_text.enabled = false;
         // wait_for = 1000f;
     }
 
@@ -128,6 +139,7 @@ public class gasNPC : MonoBehaviour
 
         if (action == Action.to_leaving && !isleaving)
         {
+            timer_text.enabled = false;
             pick_random_and_move(leave_location);
             isleaving = true;
         }
@@ -135,10 +147,14 @@ public class gasNPC : MonoBehaviour
         if (action == Action.waiting)
         {
             waiting_for += 0.5f * Time.deltaTime;
+            timer_text.enabled = true;
+            timer_text.text = ((int)(wait_for - waiting_for)).ToString();
         }
         else if (atcounter)
         {
             waiting_for += 1f * Time.deltaTime;
+            timer_text.enabled = true;
+            timer_text.text = ((int)(wait_for - waiting_for)).ToString();
         }
 
         if(waiting_for >= wait_for)
@@ -153,6 +169,13 @@ public class gasNPC : MonoBehaviour
                 Destroy(obj);
             }
         }
+
+        if (isleaving)
+        {
+            timer_text.enabled = false;
+        }
+
+        timer_obj.LookAt(player.position);
     }
 
     public void moveto(Vector3 to)
@@ -184,8 +207,8 @@ public class gasNPC : MonoBehaviour
 
     IEnumerator shelf_interaction()
     {
-        itemtaken = true;
-            yield return new WaitForSeconds(2);
+            itemtaken = true;
+            yield return new WaitForSeconds(UnityEngine.Random.Range(4, 10));
             // bool takeitem = UnityEngine.Random.Range(0, 10) < 8;
             bool takeitem = true;
             action = Action.taking_item;

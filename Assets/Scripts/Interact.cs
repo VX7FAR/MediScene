@@ -36,7 +36,7 @@ public class Interact : MonoBehaviour
 
     public Transform outside_loc;       //Vector3(2.17770386,-5.46380997,3.66063786)
     bool onmap;
-    public Transform inside_loc;
+    public Transform inside_loc;        //Vector3(5.80000305,0.369995117,-5.66000366)
 
     [SerializeField] Material outline_mat;
     mounter_n_obj previous_looking_at;

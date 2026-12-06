@@ -14,10 +14,10 @@ public class Counter : MonoBehaviour
         if(other.tag == "NPC")
         {
             // gasNPC npc = other.GetComponent<gasNPC>();
-            customer = other.gameObject;
-            is_customer_wawiting = true;
-            customer_need = customer.GetComponent<gasNPC>().needs;
-            customer_need = customer_need > 3? 3 : customer_need;
+            // customer = other.gameObject;
+            // is_customer_wawiting = true;
+            // customer_need = customer.GetComponent<gasNPC>().needs;
+            // customer_need = customer_need > 3? 3 : customer_need;
             // Debug.Log("Customer here");
         }
     }

@@ -59,7 +59,7 @@ public class gasvehicle_ai : MonoBehaviour
     void OnEnable()
     {
         fuel_needed = Random.Range(3, 8);
-        fuel = Random.Range(1, fuel_needed);
+        fuel = Random.Range(1.0f, 3.0f);
         wait_for = UnityEngine.Random.Range(15, 20) + (fuel_needed - fuel);
     }
 
