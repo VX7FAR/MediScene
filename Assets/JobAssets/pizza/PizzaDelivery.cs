@@ -362,7 +362,7 @@ public class PizzaDelivery : MonoBehaviour
 
     void OnDisable()
     {
-        Debug.Log(correctdelivered + ":" + wrongdelivered);
+        gameObject.GetComponent<FPS>().money += (correctdelivered * 1.0f) - (wrongdelivered * 3.5f);
         correctdelivered = 0;
         wrongdelivered = 0;
 

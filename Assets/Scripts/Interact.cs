@@ -90,8 +90,8 @@ public class Interact : MonoBehaviour
         {
             if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {
-                // if (typeof(Itemdata) == hit.collider.GetComponent<mounter>().itemdata.GetType())
-                // {
+                if (typeof(Itemdata) == hit.collider.GetComponent<mounter>().itemdata.GetType())
+                {
                 looking_At.obj = hit.collider.gameObject;
                 looking_At.data = hit.collider.GetComponent<mounter>().itemdata;
 
@@ -117,7 +117,7 @@ public class Interact : MonoBehaviour
                 {
                     UseItem(looking_At);
                 }
-                // }
+                }
             }
             else
             {

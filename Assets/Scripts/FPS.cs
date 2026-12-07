@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class FPS : MonoBehaviour
 {
@@ -54,6 +55,9 @@ public class FPS : MonoBehaviour
     //Locked key effect
     public Vector2 lock_Axis = new Vector2(1.0f,1.0f);
 
+    [Header("Money system")]
+    [SerializeField]Text money_text;
+    public float money;
 
     void Start()
     {
@@ -71,6 +75,8 @@ public class FPS : MonoBehaviour
         }
 
         sprintspeed = default_speed * sprint_multiplier;
+    
+        money = PlayerPrefs.GetFloat("money");
     }
 
     void Update()
@@ -140,5 +146,9 @@ public class FPS : MonoBehaviour
         {
             gameObject.transform.position = init_position;
         }
+
+        //Money thingies here
+        money_text.text = "$" + money.ToString("F2");
+        PlayerPrefs.SetFloat("money", money);
     }
 }

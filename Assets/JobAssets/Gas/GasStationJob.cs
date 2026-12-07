@@ -293,7 +293,7 @@ public class GasStationJob : MonoBehaviour
 
     void OnDisable()
     {
-        // station_manager.enabled = false;
+        station_manager.enabled = false;
     }
 
     string getkey_fromaction(InputActionReference act)

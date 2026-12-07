@@ -46,5 +46,6 @@ public class jobmanager : MonoBehaviour
         {
             col.SetActive(true);
         }
+        totalboxes = 0;
     }
 }

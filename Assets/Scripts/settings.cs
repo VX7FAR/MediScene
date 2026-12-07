@@ -10,6 +10,7 @@ public class settings : MonoBehaviour
 {
     [Header("Gameobjects")]
     [SerializeField] GameObject player;
+    [SerializeField] jobmanager jobmanagr;
     [SerializeField] Camera cam;
     public UniversalRenderPipelineAsset urp_Asset;
 
@@ -148,6 +149,7 @@ public class settings : MonoBehaviour
         player.GetComponent<Interact>().enabled = true;
         player.GetComponent<PizzaDelivery>().enabled = false;
         player.GetComponent<GasStationJob>().enabled = false;
+        jobmanagr.enabled = false;
     }
 }
 
