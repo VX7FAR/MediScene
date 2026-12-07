@@ -19,12 +19,15 @@ REQUIREMENTS:
 
 public class gas_station_manager : MonoBehaviour
 {
+    [SerializeField]Transform player;
+
     [Header("NPC")]
     GameObject[] npc_spawned = new GameObject[2];
     public GameObject npc_prefab;
     public Transform[] spawn_At;
     bool allnpcspawned;
 
+    [Header("Cars")]
     public GameObject[] car_prefab;
     public Transform[] car_spawnat = new Transform[2];
     GameObject[] car_spawned = new GameObject[2];
@@ -78,6 +81,7 @@ public class gas_station_manager : MonoBehaviour
                     Destroy(car_spawned[i]);
                     GameObject carselect = car_prefab[Random.Range(0, car_prefab.Length)];
                     car_spawned[i] = Instantiate(carselect, car_spawnat[i].position, Quaternion.identity);
+                    car_spawned[i].GetComponent<gasvehicle_ai>().player = player.transform;
                     car_spawned[i].SetActive(true);
                 }
             }
@@ -104,12 +108,14 @@ public class gas_station_manager : MonoBehaviour
     {
         int spawn = Random.Range(0, car_prefab.Length);
         car_spawned[0] = Instantiate(car_prefab[spawn], car_spawnat[0].transform.position, Quaternion.identity);
+        car_spawned[0].GetComponent<gasvehicle_ai>().player = player.transform;
         car_spawned[0].SetActive(true);
         yield return new WaitForSeconds(2);
         spawn = Random.Range(0, car_prefab.Length);
         car_spawned[1] = Instantiate(car_prefab[spawn], car_spawnat[1].transform.position, Quaternion.identity);
-        allcarspawned = true;
+        car_spawned[1].GetComponent<gasvehicle_ai>().player = player.transform;
         car_spawned[1].SetActive(true);
+        allcarspawned = true;
     }
 
     void OnDisable()

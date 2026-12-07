@@ -188,6 +188,7 @@ public class GasStationJob : MonoBehaviour
         if (inhand.data is gas_itemdata gasdata && gasdata.gasitem == gas_itemdata.gasitem_category.nozzle && looking_At.obj != null && looking_At.obj.tag == "fueltank")
         {
             GameObject car = looking_At.obj.transform.parent.gameObject;
+            Debug.Log("fueltank");
 
             if (car.GetComponent<gasvehicle_ai>().waitforfuel && Vector3.Distance(car.GetComponent<gasvehicle_ai>().fuel_tank_position.position, gameObject.transform.position) < 2f)
             {

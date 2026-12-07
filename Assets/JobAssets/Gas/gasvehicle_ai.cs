@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class gasvehicle_ai : MonoBehaviour
 {
@@ -22,11 +24,14 @@ public class gasvehicle_ai : MonoBehaviour
     RaycastHit hit;
 
     public bool waitforfuel;    public float wait_for; public float waiting_for;
+    TextMeshPro timer_text;    [SerializeField]GameObject timer_obj; public Transform player;
     public bool is_fueling;
     public Transform fuel_tank_position;
     public float fuel;
     public float fuel_needed;
-    public float fueling_speed;
+    float fueling_speed = 2.75f;
+    [SerializeField]TextMeshPro fueling_text;
+
 
     public bool kys;
     bool failed_fueling_attempt;
@@ -58,9 +63,11 @@ public class gasvehicle_ai : MonoBehaviour
 
     void OnEnable()
     {
-        fuel_needed = Random.Range(3, 8);
+        fuel_needed = Random.Range(5f, 10f);
         fuel = Random.Range(1.0f, 3.0f);
         wait_for = UnityEngine.Random.Range(15, 20) + (fuel_needed - fuel);
+        timer_text = timer_obj.GetComponent<TextMeshPro>();
+        timer_text.enabled = false;
     }
 
     void Start()
@@ -73,6 +80,7 @@ public class gasvehicle_ai : MonoBehaviour
         if (waitforfuel && fuel < fuel_needed)
         {
             waiting_for += 1 * Time.deltaTime;
+            timer_text.enabled = true;
         }
         else
         {
@@ -131,6 +139,24 @@ public class gasvehicle_ai : MonoBehaviour
             fuel = 10000f;
             failed_fueling_attempt = true;
         }
+
+        if(fuel_needed <= fuel)
+        {
+            timer_text.enabled = false;
+        }
+
+        if((is_fueling || waitforfuel) && fuel < fuel_needed)
+        {
+            fueling_text.enabled = true;
+        }
+        else
+        {
+            fueling_text.enabled = false;
+        }
+
+        timer_text.text = ((int)(wait_for - waiting_for)).ToString();
+        timer_obj.transform.LookAt(player);
+        fueling_text.text = fuel.ToString("F2") + " / " + fuel_needed.ToString("F2"); 
     }
 
     IEnumerator waititngforfuel()
