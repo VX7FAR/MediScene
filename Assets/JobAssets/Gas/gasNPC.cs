@@ -20,6 +20,7 @@ public class gasNPC : MonoBehaviour
     NavMeshAgent agent;
     public bool toshelf;
     public bool kys;
+    public GasStationJob player_gasjob;
 
     [Header("Inventory and Shelf")]
     public GameObject[] shelf_itemlist;
@@ -73,6 +74,7 @@ public class gasNPC : MonoBehaviour
                 }
             }
 
+            counter_script = other.GetComponent<Counter>();
             other.GetComponent<Counter>().customer = gameObject;
             other.GetComponent<Counter>().is_customer_wawiting = true;
             other.GetComponent<Counter>().customer_need = needs;    
@@ -97,7 +99,7 @@ public class gasNPC : MonoBehaviour
         pick_random_and_move(shelf_location);
         wait_for = UnityEngine.Random.Range(10f, 20f);
         timer_text.enabled = false;
-        // wait_for = 1000f;
+        // wait_for = 0f;
     }
 
     void Start()
@@ -166,7 +168,15 @@ public class gasNPC : MonoBehaviour
         {
             foreach(GameObject obj in inventory)
             {
-                Destroy(obj);
+                if(obj != null)
+                {
+                    Destroy(obj);
+                    player_gasjob.earned -= 0.2f;
+                }
+                counter_script.customer = null;
+                counter_script.is_customer_wawiting = false;
+                counter_script.customer_need = 0;
+                counter_script.counted = 0;
             }
         }
 
@@ -181,7 +191,7 @@ public class gasNPC : MonoBehaviour
     public void moveto(Vector3 to)
     {
         agent.SetDestination(to);
-    }
+        }
 
     public void pick_random_and_move(Transform[] to)
     {
@@ -208,7 +218,8 @@ public class gasNPC : MonoBehaviour
     IEnumerator shelf_interaction()
     {
             itemtaken = true;
-            yield return new WaitForSeconds(UnityEngine.Random.Range(4, 10));
+            // yield return new WaitForSeconds(UnityEngine.Random.Range(4, 10));
+            yield return new WaitForSeconds(UnityEngine.Random.Range(1, 3));
             // bool takeitem = UnityEngine.Random.Range(0, 10) < 8;
             bool takeitem = true;
             action = Action.taking_item;

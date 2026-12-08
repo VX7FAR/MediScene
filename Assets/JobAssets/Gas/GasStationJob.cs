@@ -9,6 +9,8 @@ using UnityEngine.UI;
 
 public class GasStationJob : MonoBehaviour
 {
+    public float earned;
+
     public struct mounter_n_obj
     {
         public GameObject obj;
@@ -67,6 +69,7 @@ public class GasStationJob : MonoBehaviour
         interact_labelui.SetActive(false);
         use_labelui.SetActive(false);
         drop_labelui.SetActive(false);
+        earned = 0f;
     }
 
     void Update()
@@ -218,6 +221,7 @@ public class GasStationJob : MonoBehaviour
                         Counter cash_machine = customer_counter.GetComponent<Counter>();
                         cash_machine.counted++;
                         product_checked = false;
+                        earned += 0.15f;
                         Destroy(inhand.obj);
                         isholding = false;
                         Debug.Log("Item assigned");
@@ -293,6 +297,9 @@ public class GasStationJob : MonoBehaviour
         {
             station_manager.enabled = false;
         }
+
+        gameObject.GetComponent<FPS>().money += earned;
+        earned = 0f;
     }
 
     string getkey_fromaction(InputActionReference act)

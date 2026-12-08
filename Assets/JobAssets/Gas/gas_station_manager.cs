@@ -62,12 +62,14 @@ public class gas_station_manager : MonoBehaviour
                 {
                     Destroy(npc_spawned[i]);
                     npc_spawned[i] = Instantiate(npc_prefab, decide_vector(spawn_At), Quaternion.identity);
+                    npc_spawned[i].GetComponent<gasNPC>().player_gasjob = player.GetComponent<GasStationJob>();
                     npc_spawned[i].SetActive(true);
 
                 }
                 else if (npc == null)
                 {
                     npc_spawned[i] = Instantiate(npc_prefab, decide_vector(spawn_At), Quaternion.identity);
+                    npc_spawned[i].GetComponent<gasNPC>().player_gasjob = player.GetComponent<GasStationJob>();
                     npc_spawned[i].SetActive(true);
 
                 }
@@ -103,8 +105,10 @@ public class gas_station_manager : MonoBehaviour
     {
         npc_spawned[0] = Instantiate(npc_prefab, decide_vector(spawn_At), Quaternion.identity);
         npc_spawned[0].SetActive(true);
+        npc_spawned[0].GetComponent<gasNPC>().player_gasjob = player.GetComponent<GasStationJob>();
         yield return new WaitForSeconds(2);
         npc_spawned[1] = Instantiate(npc_prefab, decide_vector(spawn_At), Quaternion.identity);
+        npc_spawned[1].GetComponent<gasNPC>().player_gasjob = player.GetComponent<GasStationJob>();
         npc_spawned[1].SetActive(true);
         allnpcspawned = true;
     }
