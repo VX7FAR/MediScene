@@ -21,7 +21,7 @@ public class gas_station_manager : MonoBehaviour
 {
     [Header("Player")]
     [SerializeField]GameObject player;
-    float do_payout;
+    public float do_payout;
 
     [Header("NPC")]
     GameObject[] npc_spawned = new GameObject[2];
@@ -86,6 +86,7 @@ public class gas_station_manager : MonoBehaviour
                     GameObject carselect = car_prefab[Random.Range(0, car_prefab.Length)];
                     car_spawned[i] = Instantiate(carselect, car_spawnat[i].position, Quaternion.identity);
                     car_spawned[i].GetComponent<gasvehicle_ai>().player = player.transform;
+                    car_spawned[i].GetComponent<gasvehicle_ai>().station_manager = gameObject.GetComponent<gas_station_manager>();
                     car_spawned[i].SetActive(true);
                 }
             }
@@ -113,11 +114,13 @@ public class gas_station_manager : MonoBehaviour
         int spawn = Random.Range(0, car_prefab.Length);
         car_spawned[0] = Instantiate(car_prefab[spawn], car_spawnat[0].transform.position, Quaternion.identity);
         car_spawned[0].GetComponent<gasvehicle_ai>().player = player.transform;
+        car_spawned[0].GetComponent<gasvehicle_ai>().station_manager = gameObject.GetComponent<gas_station_manager>();
         car_spawned[0].SetActive(true);
         yield return new WaitForSeconds(2);
         spawn = Random.Range(0, car_prefab.Length);
         car_spawned[1] = Instantiate(car_prefab[spawn], car_spawnat[1].transform.position, Quaternion.identity);
         car_spawned[1].GetComponent<gasvehicle_ai>().player = player.transform;
+        car_spawned[1].GetComponent<gasvehicle_ai>().station_manager = gameObject.GetComponent<gas_station_manager>();
         car_spawned[1].SetActive(true);
         allcarspawned = true;
     }
@@ -141,6 +144,9 @@ public class gas_station_manager : MonoBehaviour
             obj.SetActive(true);
         }
 
-        player.GetComponent<FPS>().money += do_payout * 1.0f;
+        Debug.Log("Payout is: " + do_payout.ToString("F2"));
+        player.GetComponent<FPS>().money += do_payout * 1.5f;
+        PlayerPrefs.SetFloat("money", player.GetComponent<FPS>().money);
+        do_payout = 0;
     }
 }

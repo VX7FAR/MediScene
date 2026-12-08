@@ -23,20 +23,24 @@ public class gasvehicle_ai : MonoBehaviour
     Ray frontray;
     RaycastHit hit;
 
-    public bool waitforfuel;    public float wait_for; public float waiting_for;
-    TextMeshPro timer_text;    [SerializeField]GameObject timer_obj; public Transform player;
+    public bool waitforfuel; public float wait_for; public float waiting_for;
+    TextMeshPro timer_text; [SerializeField] GameObject timer_obj; public Transform player;
     public bool is_fueling;
     public Transform fuel_tank_position;
     public float fuel;
     public float fuel_needed;
     float fueling_speed = 2.75f;
-    [SerializeField]TextMeshPro fueling_text;
+    [SerializeField] TextMeshPro fueling_text;
+
+    bool taskcomplete = false;
 
     public float payout;
     float fuelgap;
 
     public bool kys;
     bool failed_fueling_attempt;
+
+    public gas_station_manager station_manager;
 
     void OnTriggerEnter(Collider other)
     {
@@ -48,9 +52,9 @@ public class gasvehicle_ai : MonoBehaviour
             {
                 waitforfuel = true;
             }
-            if(other.tag == "dns_car")
+            if (other.tag == "dns_car")
             {
-                kys = true;   
+                kys = true;
             }
         }
     }
@@ -128,29 +132,31 @@ public class gasvehicle_ai : MonoBehaviour
 
         }
 
-        if (is_fueling && fuel < fuel_needed && waitforfuel && !failed_fueling_attempt) 
+        if (is_fueling && fuel < fuel_needed && waitforfuel && !failed_fueling_attempt)
         {
             fuel += fueling_speed * Time.deltaTime;
             is_fueling = false;
             waiting_for -= 0.8f * Time.deltaTime;
-            waitforfuel = true; 
-            Debug.Log((fuel_needed - fuel)/ fuelgap);
+            waitforfuel = true;
+            // Debug.Log((fuel_needed - fuel)/ fuelgap);
         }
-    
-        if(waiting_for >= wait_for)
+
+        if (waiting_for >= wait_for)
         {
             takedecision = true;
             waitforfuel = false;
             // fuel = 10000f;
             failed_fueling_attempt = true;
+            taskcomplete = true;
         }
 
-        if(fuel_needed <= fuel)
+        if (fuel_needed <= fuel)
         {
             timer_text.enabled = false;
+            taskcomplete = true;
         }
 
-        if((is_fueling || waitforfuel) && fuel < fuel_needed)
+        if ((is_fueling || waitforfuel) && fuel < fuel_needed)
         {
             fueling_text.enabled = true;
         }
@@ -161,7 +167,7 @@ public class gasvehicle_ai : MonoBehaviour
 
         timer_text.text = ((int)(wait_for - waiting_for)).ToString();
         timer_obj.transform.LookAt(player);
-        fueling_text.text = fuel.ToString("F2") + " / " + fuel_needed.ToString("F2"); 
+        fueling_text.text = fuel.ToString("F2") + " / " + fuel_needed.ToString("F2");
     }
 
     IEnumerator waititngforfuel()
@@ -173,23 +179,26 @@ public class gasvehicle_ai : MonoBehaviour
 
     void OnDisable()
     {
-        if (failed_fueling_attempt && fuel < fuel_needed)
+        if (taskcomplete)
         {
-            // Debug.Log("Failure");
-        }
-        else if(!failed_fueling_attempt && fuel >= fuel_needed)
-        {
-            // Debug.Log("Good kid");
-        }
+            if (failed_fueling_attempt && fuel < fuel_needed)
+            {
+                // Debug.Log("Failure");
+            }
+            else if (!failed_fueling_attempt && fuel >= fuel_needed)
+            {
+                // Debug.Log("Good kid");
+            }
 
-        payout = (1f - ((fuel_needed - fuel)/ fuelgap));
-        payout = payout < 0.8f ? -1f : payout;
+            payout = (1f - ((fuel_needed - fuel) / fuelgap));
+            payout = payout < 0.8f ? -1f : payout;
 
-        Debug.Log("Payout is: " + payout.ToString());
+            station_manager.do_payout += payout;
+        }
     }
 
     public void moveto_nextposition()
     {
-        
+
     }
 }
