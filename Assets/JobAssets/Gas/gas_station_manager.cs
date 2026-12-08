@@ -19,7 +19,9 @@ REQUIREMENTS:
 
 public class gas_station_manager : MonoBehaviour
 {
-    [SerializeField]Transform player;
+    [Header("Player")]
+    [SerializeField]GameObject player;
+    float do_payout;
 
     [Header("NPC")]
     GameObject[] npc_spawned = new GameObject[2];
@@ -78,6 +80,8 @@ public class gas_station_manager : MonoBehaviour
             {
                 if (car_spawned[i].GetComponent<gasvehicle_ai>().kys)
                 {
+                    // do_payout = car_spawned[i].GetComponent<gasvehicle_ai>().payout;
+                    // Debug.Log("payout: " + do_payout);
                     Destroy(car_spawned[i]);
                     GameObject carselect = car_prefab[Random.Range(0, car_prefab.Length)];
                     car_spawned[i] = Instantiate(carselect, car_spawnat[i].position, Quaternion.identity);
@@ -136,5 +140,7 @@ public class gas_station_manager : MonoBehaviour
         {
             obj.SetActive(true);
         }
+
+        player.GetComponent<FPS>().money += do_payout * 1.0f;
     }
 }

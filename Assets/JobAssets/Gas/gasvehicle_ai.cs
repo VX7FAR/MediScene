@@ -32,6 +32,8 @@ public class gasvehicle_ai : MonoBehaviour
     float fueling_speed = 2.75f;
     [SerializeField]TextMeshPro fueling_text;
 
+    public float payout;
+    float fuelgap;
 
     public bool kys;
     bool failed_fueling_attempt;
@@ -46,7 +48,7 @@ public class gasvehicle_ai : MonoBehaviour
             {
                 waitforfuel = true;
             }
-            if(other.tag == "dns_car" && fuel >= fuel_needed)
+            if(other.tag == "dns_car")
             {
                 kys = true;   
             }
@@ -68,6 +70,7 @@ public class gasvehicle_ai : MonoBehaviour
         wait_for = UnityEngine.Random.Range(15, 20) + (fuel_needed - fuel);
         timer_text = timer_obj.GetComponent<TextMeshPro>();
         timer_text.enabled = false;
+        fuelgap = fuel_needed - fuel;
     }
 
     void Start()
@@ -125,18 +128,20 @@ public class gasvehicle_ai : MonoBehaviour
 
         }
 
-        if (is_fueling && fuel < fuel_needed && waitforfuel) 
+        if (is_fueling && fuel < fuel_needed && waitforfuel && !failed_fueling_attempt) 
         {
             fuel += fueling_speed * Time.deltaTime;
             is_fueling = false;
-            waiting_for -= 1.5f * Time.deltaTime;
+            waiting_for -= 0.8f * Time.deltaTime;
             waitforfuel = true; 
+            Debug.Log((fuel_needed - fuel)/ fuelgap);
         }
     
         if(waiting_for >= wait_for)
         {
             takedecision = true;
-            fuel = 10000f;
+            waitforfuel = false;
+            // fuel = 10000f;
             failed_fueling_attempt = true;
         }
 
@@ -168,13 +173,23 @@ public class gasvehicle_ai : MonoBehaviour
 
     void OnDisable()
     {
-        if (failed_fueling_attempt)
+        if (failed_fueling_attempt && fuel < fuel_needed)
         {
-            Debug.Log("Failure");
+            // Debug.Log("Failure");
         }
-        else
+        else if(!failed_fueling_attempt && fuel >= fuel_needed)
         {
-            Debug.Log("Good kid");
+            // Debug.Log("Good kid");
         }
+
+        payout = (1f - ((fuel_needed - fuel)/ fuelgap));
+        payout = payout < 0.8f ? -1f : payout;
+
+        Debug.Log("Payout is: " + payout.ToString());
+    }
+
+    public void moveto_nextposition()
+    {
+        
     }
 }

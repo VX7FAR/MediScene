@@ -119076,7 +119076,7 @@ PrefabInstance:
     - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1263482877}
+      objectReference: {fileID: 1907360794}
     - target: {fileID: 8843050297962379496, guid: 0aaac9fdf505a3b4c8c0c6e7d7bdd38f, type: 3}
       propertyPath: npc_prefab
       value: 

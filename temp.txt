@@ -1,0 +1,1 @@
+give payout to -1f if fueling is less than 75percent otherwise make it proprtional to how much fuel is given

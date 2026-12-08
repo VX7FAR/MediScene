@@ -188,7 +188,6 @@ public class GasStationJob : MonoBehaviour
         if (inhand.data is gas_itemdata gasdata && gasdata.gasitem == gas_itemdata.gasitem_category.nozzle && looking_At.obj != null && looking_At.obj.tag == "fueltank")
         {
             GameObject car = looking_At.obj.transform.parent.gameObject;
-            Debug.Log("fueltank");
 
             if (car.GetComponent<gasvehicle_ai>().waitforfuel && Vector3.Distance(car.GetComponent<gasvehicle_ai>().fuel_tank_position.position, gameObject.transform.position) < 2f)
             {
@@ -196,7 +195,6 @@ public class GasStationJob : MonoBehaviour
                 if (use_held)
                 {
                     use_labelui.SetActive(false);
-                    Debug.Log(car.name);
                     car.GetComponent<gasvehicle_ai>().is_fueling = true;
                 }
             }
@@ -236,13 +234,11 @@ public class GasStationJob : MonoBehaviour
                 //     break;
 
                 default:
-                    Debug.Log("Default item");
                     break;
             }
         }
         else
         {
-            Debug.Log("Not gas item");
         }
     }
 
@@ -293,7 +289,10 @@ public class GasStationJob : MonoBehaviour
 
     void OnDisable()
     {
-        station_manager.enabled = false;
+        if(station_manager != null)
+        {
+            station_manager.enabled = false;
+        }
     }
 
     string getkey_fromaction(InputActionReference act)

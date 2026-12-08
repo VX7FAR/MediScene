@@ -195,7 +195,6 @@ public class Interact : MonoBehaviour
                 }
                 else if (to_use.data.obj_name == "Gasjob")   //Starts gas station job
                 {
-                    Debug.Log("Gas job start");
                     gameObject.GetComponent<GasStationJob>().enabled = true;
                     to_use.obj.GetComponent<gas_station_manager>().enabled = true;
                     gameObject.GetComponent<Interact>().enabled = false;
