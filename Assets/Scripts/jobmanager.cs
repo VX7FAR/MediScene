@@ -60,8 +60,8 @@ public class jobmanager : MonoBehaviour
         if (spawn_pizza_box)
         {
             spawned_boxes.Clear();
-            // int amount = Random.Range(1, 9);
-            int amount = 1;
+            int amount = Random.Range(1, 9);
+            // int amount = 1;
             for (int i = 0; i <= amount; i++)
             {
                 spawned_boxes.Add(Instantiate(pizzabox, spawn_pizza_At.position, Quaternion.identity));
