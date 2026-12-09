@@ -32,7 +32,7 @@ public class FPS : MonoBehaviour
     public float oversteer = 0.0f;
     public bool do_oversteer;
 
-    [SerializeField]GameObject uicontroller;
+    [SerializeField]GameObject settings;
 
     //Gravity
     RaycastHit hit;
@@ -64,7 +64,7 @@ public class FPS : MonoBehaviour
 
     void Start()
     {
-        uicontroller.GetComponent<UIController>().enabled = true;
+        settings.SetActive(true);
         Cursor.lockState = CursorLockMode.Locked;
         init_position = gameObject.transform.position;
 
@@ -89,7 +89,7 @@ public class FPS : MonoBehaviour
             money = PlayerPrefs.GetFloat("money");
         }
         
-        uicontroller.GetComponent<UIController>().enabled = false;
+        settings.SetActive(false);
     }
 
     void Update()

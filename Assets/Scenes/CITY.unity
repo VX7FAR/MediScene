@@ -34684,6 +34684,10 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6756675074441273594, guid: 34ed8979eeef6bf4bba08745f3305331, type: 3}
+      propertyPath: settings
+      value: 
+      objectReference: {fileID: 618695963}
+    - target: {fileID: 6756675074441273594, guid: 34ed8979eeef6bf4bba08745f3305331, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
