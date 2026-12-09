@@ -370,7 +370,7 @@ public class PizzaDelivery : MonoBehaviour
         boxes = 0;
         foreach (GameObject obj in deliver_at)
         {
-            obj.SetActive(false);
+            if (obj != null) { obj.SetActive(false); }
         }
         if (inhand.obj != null && inhand.data.obj_type == Itemdata.categories.PizzaDelivery)
         {

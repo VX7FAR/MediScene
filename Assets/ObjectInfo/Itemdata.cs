@@ -7,7 +7,7 @@ public class Itemdata : ScriptableObject
 {
     public enum categories
     {
-        regular, capsule, rollerskates, jobtrigger, PizzaDelivery, GasStation, house_door
+        regular, capsule, rollerskates, jobtrigger, PizzaDelivery, GasStation, house_door, townhall_door, job_details
     }
     public string obj_name;
     public bool can_pick;

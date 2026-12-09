@@ -59,6 +59,11 @@ public class FPS : MonoBehaviour
     [SerializeField]Text money_text;
     public float money;
 
+    void OnEnable()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;

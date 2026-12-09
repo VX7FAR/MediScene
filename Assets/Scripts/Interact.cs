@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class Interact : MonoBehaviour
 {
+    [SerializeField]GameObject job_details_ui;
+
     public struct mounter_n_obj
     {
         public GameObject obj;
@@ -31,12 +33,15 @@ public class Interact : MonoBehaviour
     bool use_input;
     bool drop_input;
 
-
     bool rollerskates;
 
     public Transform outside_loc;       //Vector3(2.17770386,-5.46380997,3.66063786)
     bool onmap;
     public Transform inside_loc;        //Vector3(5.80000305,0.369995117,-5.66000366)
+
+    public Transform townhallin;
+    public Transform townhallout;
+    bool intownhall;
 
     [SerializeField] Material outline_mat;
     mounter_n_obj previous_looking_at;
@@ -232,6 +237,31 @@ public class Interact : MonoBehaviour
                     gameObject.GetComponent<FPS>().enabled = true;
                     return;
                 }
+                break;
+
+            case Itemdata.categories.townhall_door  :
+                if (intownhall)
+                {
+                    gameObject.GetComponent<FPS>().enabled = false;
+                    gameObject.transform.position = townhallout.position;
+                    intownhall = false;
+                    Debug.Log("outside townhall");
+                    gameObject.GetComponent<FPS>().enabled = true;
+                }
+                else
+                {
+                    gameObject.GetComponent<FPS>().enabled = false;
+                    gameObject.transform.position = townhallin.position;
+                    intownhall = true;
+                    Debug.Log("inside townhall");
+                    gameObject.GetComponent<FPS>().enabled = true;
+                }
+                break;
+
+            case Itemdata.categories.job_details:
+                job_details_ui.SetActive(true);
+                gameObject.GetComponent<FPS>().enabled = false;
+                Cursor.lockState = CursorLockMode.None;
                 break;
 
             default:
