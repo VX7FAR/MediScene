@@ -58,6 +58,7 @@ public class PizzaDelivery : MonoBehaviour
     [SerializeField] GameObject pizza_ui;
     [SerializeField] Text timer_ui;
     [SerializeField] Text correct_status_ui, incorrect_Status_ui;
+    [SerializeField] Text destination;
 
     [SerializeField] jobmanager pizzajobmanager;
 
@@ -81,6 +82,8 @@ public class PizzaDelivery : MonoBehaviour
         pizza_ui.SetActive(true);
         incorrect_Status_ui.text = "0";
         correct_status_ui.text = "0";
+        destination.enabled = true;
+        destination.text = "";
     }
 
     void Start()
@@ -97,11 +100,6 @@ public class PizzaDelivery : MonoBehaviour
         interact_labelui.SetActive(false);
         use_labelui.SetActive(false);
         drop_labelui.SetActive(false);
-
-        foreach (GameObject obj in deliver_at)
-        {
-
-        }
     }
 
     void Update()
@@ -238,7 +236,7 @@ public class PizzaDelivery : MonoBehaviour
             int temp_deliverat = UnityEngine.Random.Range(0, deliver_at.Length);
             tofind_location_name = deliver_at[temp_deliverat].GetComponent<Deliver_at_checkpoint>().street_or_block_name;
             tofind_location_number = deliver_at[temp_deliverat].GetComponent<Deliver_at_checkpoint>().number;
-            Debug.Log("Deliver to " + tofind_location_number + ",at " + tofind_location_name);
+            destination.text = "Deliver to: \n" + tofind_location_number + "\nAt " + tofind_location_name;
             new_delivery = false;
             timer = Vector3.Distance(transform.position, deliver_at[temp_deliverat].transform.position);
 
@@ -328,6 +326,7 @@ public class PizzaDelivery : MonoBehaviour
                         }
                         start_countdown = true;
                     }
+                    destination.text = "";
                     break;
 
                 case PizzaItemData.pizza_category.SpawnBox:

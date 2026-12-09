@@ -80,8 +80,15 @@ public class FPS : MonoBehaviour
         }
 
         sprintspeed = default_speed * sprint_multiplier;
-    
-        money = PlayerPrefs.GetFloat("money");
+
+        if (!PlayerPrefs.HasKey("money"))
+        {
+            PlayerPrefs.SetFloat("money", 0.0f);
+        }
+        else
+        {
+            money = PlayerPrefs.GetFloat("money");
+        }
     }
 
     void Update()
