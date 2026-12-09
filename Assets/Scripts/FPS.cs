@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class FPS : MonoBehaviour
@@ -154,10 +150,10 @@ public class FPS : MonoBehaviour
 
         char_controller.Move(move);
 
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            gameObject.transform.position = init_position;
-        }
+        // if (Input.GetKeyDown(KeyCode.R))
+        // {
+        //     gameObject.transform.position = init_position;
+        // }
 
         //Money thingies here
         money_text.text = "$" + money.ToString("F2");

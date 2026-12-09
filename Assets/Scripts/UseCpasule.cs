@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 public class UseCapsule : MonoBehaviour
@@ -17,7 +14,8 @@ public class UseCapsule : MonoBehaviour
     [SerializeField] UniversalRendererData URPrenderdata;
     string target = "FullScreenPassRendererFeature";
 
-    string[] effect_list = {"toxicair", "oversteering", "flipcontrols", "fixedkey", "lockedinput", "hueshift", "colorblindness" };
+    // string[] effect_list = {"toxicair", "oversteering", "flipcontrols", "fixedkey", "lockedinput", "hueshift", "colorblindness" };
+    string[] effect_list = {"oversteering", "flipcontrols", "fixedkey", "lockedinput"};
     bool capsule;
     public float multiplier = 30.0f;
     bool used = true;

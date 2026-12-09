@@ -1,10 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Splines;
 
 public class vehicleAI : MonoBehaviour
 {

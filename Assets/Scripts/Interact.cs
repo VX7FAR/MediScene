@@ -1,7 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -189,6 +185,10 @@ public class Interact : MonoBehaviour
         {
             case Itemdata.categories.capsule:
                 gameObject.GetComponent<UseCapsule>().enabled = true;
+                Destroy(to_use.obj);
+                isholding = false;
+                inhand.obj = null;
+                inhand.data = null;
                 break;
 
             case Itemdata.categories.jobtrigger:            //Starts pizza delivery job
