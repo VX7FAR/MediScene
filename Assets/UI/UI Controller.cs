@@ -1,5 +1,7 @@
+using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class UIController : MonoBehaviour
 {
@@ -31,6 +33,9 @@ public class UIController : MonoBehaviour
 
     void Start()
     {
+        
+        paused.SetActive(true);
+        settings.SetActive(true);
         set_UI(ui_state.HUD);
         input_manager = player.GetComponent<PlayerInputManager>();
         HUD.SetActive(true);
@@ -108,6 +113,7 @@ public class UIController : MonoBehaviour
                 break;
 
             case "quit":
+                Application.Quit();
                 Debug.Log("quit");
                 break;
 
@@ -166,5 +172,10 @@ public class UIController : MonoBehaviour
             default:
                 break;
         }
+    }
+
+    public void reload_day()
+    {
+        SceneManager.LoadScene("CITY"); 
     }
 }

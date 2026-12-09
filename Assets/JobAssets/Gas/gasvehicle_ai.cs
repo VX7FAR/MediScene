@@ -70,7 +70,7 @@ public class gasvehicle_ai : MonoBehaviour
     {
         fuel_needed = Random.Range(5f, 10f);
         fuel = Random.Range(1.0f, 3.0f);
-        wait_for = UnityEngine.Random.Range(15, 20) + (fuel_needed - fuel);
+        wait_for = UnityEngine.Random.Range(20f, 25f) + (fuel_needed - fuel);
         timer_text = timer_obj.GetComponent<TextMeshPro>();
         timer_text.enabled = false;
         fuelgap = fuel_needed - fuel;

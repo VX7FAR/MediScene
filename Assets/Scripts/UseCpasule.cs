@@ -17,7 +17,7 @@ public class UseCapsule : MonoBehaviour
     // string[] effect_list = {"toxicair", "oversteering", "flipcontrols", "fixedkey", "lockedinput", "hueshift", "colorblindness" };
     string[] effect_list = {"oversteering", "flipcontrols", "fixedkey", "lockedinput"};
     bool capsule;
-    public float multiplier = 30.0f;
+    float multiplier = 50f;
     bool used = true;
 
     void OnEnable()

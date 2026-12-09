@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class Interact : MonoBehaviour
 {
+    bool capsuletaken;
+
     [SerializeField]GameObject job_details_ui;
 
     public struct mounter_n_obj
@@ -87,7 +89,7 @@ public class Interact : MonoBehaviour
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        if (Physics.Raycast(ray, out hit, 100f))
+        if (Physics.Raycast(ray, out hit, 2.5f))
         {
             if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {
@@ -189,6 +191,7 @@ public class Interact : MonoBehaviour
                 isholding = false;
                 inhand.obj = null;
                 inhand.data = null;
+                capsuletaken = true;
                 break;
 
             case Itemdata.categories.jobtrigger:            //Starts pizza delivery job
@@ -219,6 +222,10 @@ public class Interact : MonoBehaviour
                 break;
 
             case Itemdata.categories.house_door:
+                if (!capsuletaken)
+                {
+                    break;
+                }
                 if (onmap)
                 {
                     gameObject.GetComponent<FPS>().enabled = false;

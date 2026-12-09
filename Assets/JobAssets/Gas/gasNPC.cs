@@ -94,7 +94,7 @@ public class gasNPC : MonoBehaviour
         agent = gameObject.GetComponent<NavMeshAgent>();
         action = Action.to_shelf;
         pick_random_and_move(shelf_location);
-        wait_for = UnityEngine.Random.Range(10f, 20f);
+        wait_for = UnityEngine.Random.Range(15f, 25f);
         timer_text.enabled = false;
         // wait_for = 0f;
     }
@@ -215,10 +215,10 @@ public class gasNPC : MonoBehaviour
     IEnumerator shelf_interaction()
     {
             itemtaken = true;
-            // yield return new WaitForSeconds(UnityEngine.Random.Range(4, 10));
-            yield return new WaitForSeconds(UnityEngine.Random.Range(1, 3));
-            // bool takeitem = UnityEngine.Random.Range(0, 10) < 8;
-            bool takeitem = true;
+            yield return new WaitForSeconds(UnityEngine.Random.Range(4, 10));
+            // yield return new WaitForSeconds(UnityEngine.Random.Range(1, 3));
+            bool takeitem = UnityEngine.Random.Range(0, 10) < 8;
+            // bool takeitem = true;
             action = Action.taking_item;
 
             if (!takeitem)
