@@ -108,7 +108,7 @@ public class PizzaDelivery : MonoBehaviour
         //BASIC INTERACTION
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        if (Physics.Raycast(ray, out hit, 2.5f))
+        if (Physics.Raycast(ray, out hit, 4f))
         {
             if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {

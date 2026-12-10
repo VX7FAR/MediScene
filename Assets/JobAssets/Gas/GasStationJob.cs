@@ -81,8 +81,8 @@ public class GasStationJob : MonoBehaviour
 
         //BASIC INTERACTION
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-
-        if (Physics.Raycast(ray, out hit, 2.5f))
+    
+        if (Physics.Raycast(ray, out hit, 4f))
         {
             if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {
@@ -215,6 +215,7 @@ public class GasStationJob : MonoBehaviour
                     {
                         Counter cash_machine = customer_counter.GetComponent<Counter>();
                         cash_machine.counted++;
+                        cash_machine.customer.GetComponent<gasNPC>().itemgiven++;
                         product_checked = false;
                         earned += 0.15f;
                         Destroy(inhand.obj);

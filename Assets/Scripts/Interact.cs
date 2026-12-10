@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class Interact : MonoBehaviour
 {
-    bool capsuletaken;
+    public bool capsuletaken;
 
     [SerializeField]GameObject job_details_ui;
 
@@ -89,7 +89,7 @@ public class Interact : MonoBehaviour
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        if (Physics.Raycast(ray, out hit, 2.5f))
+        if (Physics.Raycast(ray, out hit, 4f))
         {
             if (hit.collider.GetComponent<mounter>() != null && hit.collider.gameObject != null)
             {

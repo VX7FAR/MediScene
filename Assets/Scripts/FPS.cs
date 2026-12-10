@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// Vector3(-172.080002,-32.75,120.489998)
+
 public class FPS : MonoBehaviour
 {
     UnityEngine.Vector3 init_position;
@@ -95,6 +97,7 @@ public class FPS : MonoBehaviour
     void Update()
     {
         cansprint = player_input.sprint;
+        Cursor.lockState = CursorLockMode.Locked;
         mouse_Sen = do_oversteer ? oversteer : mouse_Sen;
         if (cansprint)
         {
