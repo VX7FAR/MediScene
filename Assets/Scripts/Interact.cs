@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -34,7 +35,7 @@ public class Interact : MonoBehaviour
     bool rollerskates;
 
     public Transform outside_loc;       //Vector3(2.17770386,-5.46380997,3.66063786)
-    bool onmap;
+    public bool onmap;
     public Transform inside_loc;        //Vector3(5.80000305,0.369995117,-5.66000366)
 
     public Transform townhallin;
@@ -51,6 +52,8 @@ public class Interact : MonoBehaviour
         [SerializeField]GameObject use_labelui;
     [SerializeField]InputActionReference drop_Action;
         [SerializeField]GameObject drop_labelui;
+
+    [SerializeField]GameObject white_overlay;
 
     void Start()
     {
@@ -244,6 +247,10 @@ public class Interact : MonoBehaviour
                     gameObject.GetComponent<FPS>().enabled = true;
                     return;
                 }
+                
+                // white_overlay.SetActive(true);
+                // white_overlay.GetComponent<in_out_animation>().in_out_home("house");
+
                 break;
 
             case Itemdata.categories.townhall_door  :
